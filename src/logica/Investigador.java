@@ -27,7 +27,7 @@ public abstract class Investigador {
 	 
 		public void setNombre(String nombre) {
 			if (nombre == null || nombre.trim().isEmpty()) {
-				throw new IllegalArgumentException("El nombre no puede ser nulo ni vac\\u00edo.");
+				throw new IllegalArgumentException("El nombre no puede ser nulo ni vac\u00edo.");
 			}
 			if (nombre.trim().length() > 100) {
 				throw new IllegalArgumentException("El nombre no puede superar los 100 caracteres.");
@@ -70,7 +70,7 @@ public abstract class Investigador {
 		    }
 
 		    if (!resultados.remove(resultado)) {
-		        throw new IllegalArgumentException("El resultado no est\\u00e1 asociado a este investigador.");
+		        throw new IllegalArgumentException("El resultado no est\u00e1 asociado a este investigador.");
 		    }
 		}
 		
