@@ -91,7 +91,7 @@ public class VentanaDocentes extends JFrame {
 					Docente d = new Docente(vicedecanato.generarId(), txtNombre.getText(),
 							(CategoriaDocente) cbCategoriaDocente.getSelectedItem(), leerCategoriaCientifica());
 					Departamento dep = vicedecanato.getDepartamentos().get(cbDepartamento.getSelectedIndex());
-					dep.agregarDocente(d);
+					vicedecanato.agregarDocente(d, dep);
 					cargarTabla();
 					limpiar();
 				} catch (IllegalArgumentException ex) {
@@ -110,18 +110,16 @@ public class VentanaDocentes extends JFrame {
 					JOptionPane.showMessageDialog(null, "Seleccione un docente de la tabla.");
 					return;
 				}
+				if (cbDepartamento.getSelectedIndex() == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un departamento.");
+					return;
+				}
 				try {
 					Docente d = docentes.get(fila);
-					d.setNombre(txtNombre.getText());
-					d.setCategoriaDocente((CategoriaDocente) cbCategoriaDocente.getSelectedItem());
-					d.setCategoriaCientifica(leerCategoriaCientifica());
-
-					Departamento viejo = vicedecanato.buscarDepartamento(d);
 					Departamento nuevo = vicedecanato.getDepartamentos().get(cbDepartamento.getSelectedIndex());
-					if (viejo != nuevo) {
-						viejo.eliminarDocente(d);
-						nuevo.agregarDocente(d);
-					}
+					// la logica valida todo antes de cambiar y mueve el docente de departamento si hace falta
+					vicedecanato.modificarDocente(d, txtNombre.getText(),
+							(CategoriaDocente) cbCategoriaDocente.getSelectedItem(), leerCategoriaCientifica(), nuevo);
 					cargarTabla();
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -142,10 +140,14 @@ public class VentanaDocentes extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el docente?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
-					Docente d = docentes.get(fila);
-					vicedecanato.buscarDepartamento(d).eliminarDocente(d);
-					cargarTabla();
-					limpiar();
+					try {
+						// si es responsable de una linea o curso la logica no deja eliminarlo
+						vicedecanato.eliminarDocente(docentes.get(fila));
+						cargarTabla();
+						limpiar();
+					} catch (IllegalArgumentException ex) {
+						JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+					}
 				}
 			}
 		});
