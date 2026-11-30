@@ -14,19 +14,13 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Menu principal de la aplicacion.
- * Cada boton abre la ventana de una parte del sistema.
- */
+
 public class PanelPrincipal extends JFrame {
 
 	private JPanel contentPane;
 
-	/**
-	 * Inicia la aplicacion.
-	 */
+	
 	public static void main(String[] args) {
-		// Se cargan los datos de ejemplo antes de mostrar el menu
 		DatosPrueba.cargar();
 
 		EventQueue.invokeLater(new Runnable() {
@@ -41,18 +35,16 @@ public class PanelPrincipal extends JFrame {
 		});
 	}
 
-	/**
-	 * Crea la ventana.
-	 */
+	
 	public PanelPrincipal() {
 		setTitle("Men\u00fa principal");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 360, 470);
 		setResizable(false);
-		setLocationRelativeTo(null); // centrada en la pantalla
+		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		contentPane.setLayout(null); // posiciones fijas con setBounds
+		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
 		JLabel lblTitulo = new JLabel("Control de la Actividad Investigativa");
@@ -148,8 +140,7 @@ public class PanelPrincipal extends JFrame {
 		contentPane.add(btnSalir);
 	}
 
-	// Abre una ventana y esconde el menu mientras esta abierta.
-	// Asi solo hay una ventana a la vez y los combos siempre tienen los datos al dia.
+	
 	private void abrir(JFrame ventana) {
 		ventana.addWindowListener(new WindowAdapter() {
 			public void windowClosed(WindowEvent e) {

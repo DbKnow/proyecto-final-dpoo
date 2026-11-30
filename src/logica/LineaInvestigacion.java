@@ -16,7 +16,6 @@ public class LineaInvestigacion {
 	}
 	
 	
-	// ---------- id ----------
 		public int getId() {
 			return id;
 		}
@@ -28,7 +27,7 @@ public class LineaInvestigacion {
 			this.id = id;
 		}
 	 
-		// ---------- nombre ----------
+		
 		public String getNombre() {
 			return nombre;
 		}
@@ -43,7 +42,7 @@ public class LineaInvestigacion {
 			this.nombre = nombre.trim();
 		}
 	 
-		// ---------- responsable ----------
+		
 		public Docente getResponsable() {
 			return responsable;
 		}
@@ -55,7 +54,7 @@ public class LineaInvestigacion {
 			this.responsable = responsable;
 		}
 	 
-		// ---------- participaciones ----------
+		
 		public ArrayList<Participacion> getParticipaciones() {
 			return participaciones;
 		}
@@ -67,9 +66,8 @@ public class LineaInvestigacion {
 			if (participaciones.contains(null)) {
 				throw new IllegalArgumentException("La lista de participaciones no puede contener elementos nulos.");
 			}
-			this.participaciones = new ArrayList<>(participaciones); // copia defensiva
+			this.participaciones = new ArrayList<>(participaciones);
 		}
-	
 	
 	
 		public void agregarParticipacion(Investigador i, String tema) {
@@ -144,6 +142,23 @@ public class LineaInvestigacion {
 	
 	
 		public int calcularPuntajeLinea(){
-		return 0;
-	}
+		    ArrayList<IPuntuable> contados = new ArrayList<IPuntuable>();
+		    int total = 0;
+
+		    for (IPuntuable r : responsable.getResultados()) {
+		        contados.add(r);
+		        total += r.calcularPuntos();
+		    }
+
+		    for (Participacion p : participaciones) {
+		        for (IPuntuable r : p.getInvestigador().getResultados()) {
+		            if (!contados.contains(r)) {
+		                contados.add(r);
+		                total += r.calcularPuntos();
+		            }
+		        }
+		    }
+
+		    return total;
+		}
 }

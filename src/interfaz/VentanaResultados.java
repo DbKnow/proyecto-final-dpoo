@@ -29,21 +29,16 @@ import logica.Investigador;
 import logica.Ponencia;
 import logica.Vicedecanato;
 
-/**
- * Ventana de los resultados investigativos (articulos, capitulos de libro y ponencias).
- * Segun el tipo elegido en el combo se muestra un panel con los campos de ese tipo.
- */
+
 public class VentanaResultados extends JFrame {
 
 	private JPanel contentPane;
 	private JComboBox<String> cbTipo;
 
-	// Un panel por cada tipo de resultado, todos en la misma posicion
 	private JPanel panelArticulo;
 	private JPanel panelCapitulo;
 	private JPanel panelPonencia;
 
-	// Campos del articulo
 	private JTextField txtTituloArt;
 	private JTextField txtVolumenArt;
 	private JTextField txtNumeroArt;
@@ -51,7 +46,6 @@ public class VentanaResultados extends JFrame {
 	private JTextField txtAnioArt;
 	private JComboBox<GrupoImpacto> cbGrupo;
 
-	// Campos del capitulo de libro
 	private JTextField txtTituloCap;
 	private JTextField txtLibroCap;
 	private JTextField txtEditorialCap;
@@ -60,7 +54,6 @@ public class VentanaResultados extends JFrame {
 	private JTextField txtAnioCap;
 	private JTextField txtEditoresCap;
 
-	// Campos de la ponencia
 	private JTextField txtNombrePon;
 	private JTextField txtLugarPon;
 	private JTextField txtFechaPon;
@@ -72,10 +65,8 @@ public class VentanaResultados extends JFrame {
 	private DefaultTableModel modelo;
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
-	// Resultados del tipo elegido, en el mismo orden que las filas de la tabla
 	private ArrayList<IPuntuable> visibles = new ArrayList<IPuntuable>();
 	private ArrayList<Investigador> investigadores;
-	// Formato en que se escribe la fecha de la ponencia
 	private SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
 
 	public VentanaResultados() {
@@ -94,7 +85,6 @@ public class VentanaResultados extends JFrame {
 		contentPane.add(lblTipo);
 
 		cbTipo = new JComboBox<String>(new String[] { "Art\u00edculo", "Cap\u00edtulo de libro", "Ponencia" });
-		// Al cambiar el tipo se muestra el panel correspondiente y se recarga la tabla
 		cbTipo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				mostrarPanel();
@@ -108,7 +98,7 @@ public class VentanaResultados extends JFrame {
 		crearPanelCapitulo();
 		crearPanelPonencia();
 
-		// ---------- Autores ----------
+		
 		JLabel lblAutor = new JLabel("Autor:");
 		lblAutor.setBounds(10, 165, 60, 14);
 		contentPane.add(lblAutor);
@@ -157,7 +147,7 @@ public class VentanaResultados extends JFrame {
 		lblAutores.setBounds(10, 190, 644, 14);
 		contentPane.add(lblAutores);
 
-		// ---------- Botones ----------
+		
 		JButton btnAgregar = new JButton("Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -173,7 +163,6 @@ public class VentanaResultados extends JFrame {
 					vicedecanato.agregarResultado(r);
 					cargarTabla();
 				} catch (NumberFormatException ex) {
-					// Se pone antes porque NumberFormatException tambien es IllegalArgumentException
 					JOptionPane.showMessageDialog(null, "Revise los campos num\u00e9ricos.", "Error",
 							JOptionPane.ERROR_MESSAGE);
 				} catch (IllegalArgumentException ex) {
@@ -197,9 +186,6 @@ public class VentanaResultados extends JFrame {
 				}
 				try {
 					IPuntuable r = visibles.get(fila);
-					// Primero se crea un objeto nuevo con los campos (asi se validan todos)
-					// y solo si no hay errores se copian los datos al resultado de verdad.
-					// Se usa instanceof para saber de que tipo es el resultado
 					if (r instanceof Articulo) {
 						Articulo a = (Articulo) r;
 						Articulo nuevo = crearArticulo(a.getId());
@@ -255,7 +241,6 @@ public class VentanaResultados extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el resultado?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
-					// la logica tambien lo quita de la lista de cada autor
 					vicedecanato.eliminarResultado(visibles.get(fila));
 					cargarTabla();
 				}
@@ -264,7 +249,7 @@ public class VentanaResultados extends JFrame {
 		btnEliminar.setBounds(222, 212, 100, 23);
 		contentPane.add(btnEliminar);
 
-		// ---------- Tabla ----------
+		
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBounds(10, 246, 644, 270);
 		contentPane.add(scrollPane);
@@ -302,7 +287,6 @@ public class VentanaResultados extends JFrame {
 		cargarTabla();
 	}
 
-	// ---------- creacion de los tres paneles ----------
 
 	private void crearPanelArticulo() {
 		panelArticulo = new JPanel();
@@ -444,15 +428,13 @@ public class VentanaResultados extends JFrame {
 		panelPonencia.add(txtIsbnPon);
 	}
 
-	// Muestra solo el panel del tipo elegido en el combo
+	
 	private void mostrarPanel() {
 		panelArticulo.setVisible(cbTipo.getSelectedIndex() == 0);
 		panelCapitulo.setVisible(cbTipo.getSelectedIndex() == 1);
 		panelPonencia.setVisible(cbTipo.getSelectedIndex() == 2);
 	}
 
-	// ---------- crear un objeto con los datos de los campos ----------
-	// Los constructores de la logica validan cada dato y lanzan IllegalArgumentException
 
 	private Articulo crearArticulo(int id) {
 		return new Articulo(id, txtTituloArt.getText(), Integer.parseInt(txtVolumenArt.getText().trim()),
@@ -461,7 +443,6 @@ public class VentanaResultados extends JFrame {
 	}
 
 	private CapituloLibro crearCapitulo(int id) {
-		// Los editores se escriben separados por coma y se convierten en una lista
 		ArrayList<String> editores = new ArrayList<String>();
 		String[] partes = txtEditoresCap.getText().split(",");
 		for (String parte : partes) {
@@ -475,12 +456,11 @@ public class VentanaResultados extends JFrame {
 	}
 
 	private Ponencia crearPonencia(int id) throws ParseException {
-		formatoFecha.setLenient(false); // no acepta fechas como 31/02/2025
+		formatoFecha.setLenient(false);
 		Date fecha = formatoFecha.parse(txtFechaPon.getText().trim());
 		return new Ponencia(id, txtNombrePon.getText(), txtLugarPon.getText(), fecha, txtIsbnPon.getText());
 	}
 
-	// ---------- pasar los datos del objeto a los campos ----------
 
 	private void mostrarDatos(IPuntuable r) {
 		if (r instanceof Articulo) {
@@ -518,7 +498,7 @@ public class VentanaResultados extends JFrame {
 		mostrarAutores(r);
 	}
 
-	// Los autores son los investigadores que tienen este resultado en su lista
+	
 	private void mostrarAutores(IPuntuable r) {
 		String autores = "";
 		for (Investigador i : vicedecanato.buscarAutores(r)) {
@@ -533,7 +513,7 @@ public class VentanaResultados extends JFrame {
 		lblAutores.setText("Autores: " + autores);
 	}
 
-	// Devuelve el resultado marcado en la tabla, o avisa si no hay ninguno
+	
 	private IPuntuable resultadoSeleccionado() {
 		int fila = tabla.getSelectedRow();
 		if (fila == -1) {
@@ -543,7 +523,7 @@ public class VentanaResultados extends JFrame {
 		return visibles.get(fila);
 	}
 
-	// Llena la tabla solo con los resultados del tipo elegido
+	
 	private void cargarTabla() {
 		modelo.setRowCount(0);
 		visibles.clear();

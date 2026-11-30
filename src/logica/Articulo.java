@@ -27,7 +27,6 @@ public class Articulo implements IPuntuable{
 	}
 	
 	
-	// ---------- id ----------
 		public int getId() {
 			return id;
 		}
@@ -39,7 +38,7 @@ public class Articulo implements IPuntuable{
 			this.id = id;
 		}
 	 
-		// ---------- titulo ----------
+		
 		public String getTitulo() {
 			return titulo;
 		}
@@ -54,7 +53,7 @@ public class Articulo implements IPuntuable{
 			this.titulo = titulo.trim();
 		}
 	 
-		// ---------- numero ----------
+		
 		public int getNumero() {
 			return numero;
 		}
@@ -66,7 +65,7 @@ public class Articulo implements IPuntuable{
 			this.numero = numero;
 		}
 	 
-		// ---------- volumen ----------
+		
 		public int getVolumen() {
 			return volumen;
 		}
@@ -78,7 +77,7 @@ public class Articulo implements IPuntuable{
 			this.volumen = volumen;
 		}
 	 
-		// ---------- anioPublicacion ----------
+		
 		public int getAnioPublicacion() {
 			return anioPublicacion;
 		}
@@ -92,7 +91,7 @@ public class Articulo implements IPuntuable{
 			this.anioPublicacion = anioPublicacion;
 		}
 	 
-		// ---------- paginas ----------
+		
 		public int getPaginas() {
 			return paginas;
 		}
@@ -104,7 +103,7 @@ public class Articulo implements IPuntuable{
 			this.paginas = paginas;
 		}
 	 
-		// ---------- grupoImpacto ----------
+		
 		public GrupoImpacto getGrupoImpacto() {
 			return grupoImpacto;
 		}

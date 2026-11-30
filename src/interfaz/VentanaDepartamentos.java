@@ -19,9 +19,7 @@ import javax.swing.table.DefaultTableModel;
 import logica.Departamento;
 import logica.Vicedecanato;
 
-/**
- * Ventana para agregar, modificar y eliminar departamentos.
- */
+
 public class VentanaDepartamentos extends JFrame {
 
 	private JPanel contentPane;
@@ -59,7 +57,6 @@ public class VentanaDepartamentos extends JFrame {
 					cargarTabla();
 					txtNombre.setText("");
 				} catch (IllegalArgumentException ex) {
-					// Los set de la logica lanzan esta excepcion cuando un dato no es valido
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}
 			}
@@ -76,7 +73,6 @@ public class VentanaDepartamentos extends JFrame {
 					return;
 				}
 				try {
-					// La fila de la tabla coincide con la posicion en la lista
 					Departamento d = vicedecanato.getDepartamentos().get(fila);
 					vicedecanato.modificarDepartamento(d, txtNombre.getText());
 					cargarTabla();
@@ -116,7 +112,7 @@ public class VentanaDepartamentos extends JFrame {
 		scrollPane.setBounds(10, 76, 524, 260);
 		contentPane.add(scrollPane);
 
-		// Modelo de la tabla: se sobrescribe isCellEditable para que no se pueda escribir en las celdas
+		
 		modelo = new DefaultTableModel(new Object[][] {},
 				new String[] { "ID", "Nombre", "Cantidad de docentes" }) {
 			public boolean isCellEditable(int row, int column) {
@@ -124,7 +120,6 @@ public class VentanaDepartamentos extends JFrame {
 			}
 		};
 		tabla = new JTable(modelo);
-		// Al hacer clic en una fila se copian sus datos al campo de texto
 		tabla.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tabla.getSelectedRow();
@@ -147,7 +142,7 @@ public class VentanaDepartamentos extends JFrame {
 		cargarTabla();
 	}
 
-	// Vuelve a llenar la tabla con los departamentos de la lista
+	
 	private void cargarTabla() {
 		modelo.setRowCount(0);
 		for (Departamento d : vicedecanato.getDepartamentos()) {

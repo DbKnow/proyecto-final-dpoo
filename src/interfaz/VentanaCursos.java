@@ -24,10 +24,7 @@ import logica.Docente;
 import logica.InscripcionCurso;
 import logica.Vicedecanato;
 
-/**
- * Ventana de los cursos de posgrado.
- * Arriba se gestionan los cursos y abajo las inscripciones del curso seleccionado.
- */
+
 public class VentanaCursos extends JFrame {
 
 	private JPanel contentPane;
@@ -44,9 +41,7 @@ public class VentanaCursos extends JFrame {
 	private DefaultTableModel modeloInscripciones;
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
-	// Solo los doctores pueden ser responsables de un curso
 	private ArrayList<Docente> doctores;
-	// Todos los docentes pueden inscribirse
 	private ArrayList<Docente> docentes;
 
 	public VentanaCursos() {
@@ -60,7 +55,7 @@ public class VentanaCursos extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ---------- Parte de arriba: los cursos ----------
+		
 		JLabel lblTema = new JLabel("Tema:");
 		lblTema.setBounds(10, 14, 80, 14);
 		contentPane.add(lblTema);
@@ -142,7 +137,7 @@ public class VentanaCursos extends JFrame {
 				}
 				try {
 					CursoPosgrado c = vicedecanato.getCursos().get(fila);
-					// la logica valida todos los datos antes de cambiar el curso
+					
 					vicedecanato.modificarCurso(c, txtTema.getText(), txtObjetivos.getText(),
 							Integer.parseInt(txtCreditos.getText().trim()), Integer.parseInt(txtAnio.getText().trim()),
 							doctores.get(cbResponsable.getSelectedIndex()));
@@ -170,7 +165,6 @@ public class VentanaCursos extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el curso?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
-					// la logica tambien lo quita de los planes y borra sus inscripciones
 					vicedecanato.eliminarCurso(vicedecanato.getCursos().get(fila));
 					cargarTablaCursos();
 					modeloInscripciones.setRowCount(0);
@@ -192,7 +186,6 @@ public class VentanaCursos extends JFrame {
 			}
 		};
 		tablaCursos = new JTable(modeloCursos);
-		// Al seleccionar un curso se cargan sus datos y sus inscripciones
 		tablaCursos.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tablaCursos.getSelectedRow();
@@ -209,7 +202,7 @@ public class VentanaCursos extends JFrame {
 		});
 		scrollCursos.setViewportView(tablaCursos);
 
-		// ---------- Parte de abajo: inscripciones del curso seleccionado ----------
+		
 		JLabel lblInscripciones = new JLabel("Inscripciones del curso seleccionado");
 		lblInscripciones.setFont(new Font("Tahoma", Font.BOLD, 11));
 		lblInscripciones.setBounds(10, 238, 300, 14);
@@ -308,7 +301,6 @@ public class VentanaCursos extends JFrame {
 			}
 		};
 		tablaInscripciones = new JTable(modeloInscripciones);
-		// Al hacer clic en una inscripcion se selecciona ese docente en el combo
 		tablaInscripciones.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tablaInscripciones.getSelectedRow();
@@ -331,7 +323,7 @@ public class VentanaCursos extends JFrame {
 		btnVolver.setBounds(554, 567, 100, 23);
 		contentPane.add(btnVolver);
 
-		// Se llenan los combos
+		
 		doctores = vicedecanato.getDoctores();
 		for (Docente d : doctores) {
 			cbResponsable.addItem(d.getNombre());
@@ -343,7 +335,7 @@ public class VentanaCursos extends JFrame {
 		cargarTablaCursos();
 	}
 
-	// Devuelve el curso marcado en la tabla, o avisa si no hay ninguno
+	
 	private CursoPosgrado cursoSeleccionado() {
 		int fila = tablaCursos.getSelectedRow();
 		if (fila == -1) {

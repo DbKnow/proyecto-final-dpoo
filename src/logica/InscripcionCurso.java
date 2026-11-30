@@ -16,7 +16,6 @@ public class InscripcionCurso {
     }
 
 
-    // ---------- id ----------
     public int getId() {
         return id;
     }
@@ -29,7 +28,6 @@ public class InscripcionCurso {
     }
 
 
-    // ---------- participante ----------
     public Docente getParticipante() {
         return participante;
     }
@@ -42,7 +40,6 @@ public class InscripcionCurso {
     }
 
 
-    // ---------- nota ----------
     public double getNota() {
         return nota;
     }
@@ -55,7 +52,6 @@ public class InscripcionCurso {
     }
     
     
- // ---------- curso ----------
     public CursoPosgrado getCurso() {
         return curso;
     }

@@ -27,7 +27,6 @@ public class CapituloLibro implements IPuntuable{
 	}
 	
 	
-	// ---------- id ----------
 		public int getId() {
 			return id;
 		}
@@ -39,7 +38,7 @@ public class CapituloLibro implements IPuntuable{
 			this.id = id;
 		}
 	 
-		// ---------- titulo ----------
+		
 		public String getTitulo() {
 			return titulo;
 		}
@@ -54,7 +53,7 @@ public class CapituloLibro implements IPuntuable{
 			this.titulo = titulo.trim();
 		}
 	 
-		// ---------- editores ----------
+		
 		public ArrayList<String> getEditores() {
 			return editores;
 		}
@@ -76,7 +75,7 @@ public class CapituloLibro implements IPuntuable{
 			this.editores = copia;
 		}
 	 
-		// ---------- editorial ----------
+		
 		public String getEditorial() {
 			return editorial;
 		}
@@ -91,7 +90,7 @@ public class CapituloLibro implements IPuntuable{
 			this.editorial = editorial.trim();
 		}
 	 
-		// ---------- issn ----------
+		
 		public String getIssn() {
 			return issn;
 		}
@@ -100,7 +99,6 @@ public class CapituloLibro implements IPuntuable{
 			if (issn == null || issn.trim().isEmpty()) {
 				throw new IllegalArgumentException("El ISSN no puede ser nulo ni vac\u00edo.");
 			}
-			// Acepta "12345679" o "1234-5679"
 			String limpio = issn.replaceAll("[-\\s]", "").toUpperCase();
 			if (!limpio.matches("\\d{7}[\\dX]")) {
 				throw new IllegalArgumentException("El ISSN debe tener 8 caracteres: 7 d\u00edgitos y un d\u00edgito de control (0-9 o X).");
@@ -108,10 +106,10 @@ public class CapituloLibro implements IPuntuable{
 			if (!esIssnValido(limpio)) {
 				throw new IllegalArgumentException("El d\u00edgito de control del ISSN no es v\u00e1lido.");
 			}
-			this.issn = limpio.substring(0, 4) + "-" + limpio.substring(4); // formato NNNN-NNNC
+			this.issn = limpio.substring(0, 4) + "-" + limpio.substring(4);
 		}
 	 
-		// ---------- nombreLibro ----------
+		
 		public String getNombreLibro() {
 			return nombreLibro;
 		}
@@ -126,7 +124,7 @@ public class CapituloLibro implements IPuntuable{
 			this.nombreLibro = nombreLibro.trim();
 		}
 	 
-		// ---------- volumen ----------
+		
 		public int getVolumen() {
 			return volumen;
 		}
@@ -138,7 +136,7 @@ public class CapituloLibro implements IPuntuable{
 			this.volumen = volumen;
 		}
 	 
-		// ---------- anio ----------
+		
 		@Override
 		public int getAnio() {
 			return anio;
@@ -152,7 +150,7 @@ public class CapituloLibro implements IPuntuable{
 			this.anio = anio;
 		}
 	 
-		// ---------- auxiliar ----------
+		
 		private boolean esIssnValido(String s) {
 			int suma = 0;
 			for (int i = 0; i < 7; i++) {

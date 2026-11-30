@@ -16,7 +16,6 @@ public class Departamento {
     }
 
 
-    // ---------- id ----------
     public int getId() {
         return id;
     }
@@ -29,7 +28,6 @@ public class Departamento {
     }
 
 
-    // ---------- nombre ----------
     public String getNombre() {
         return nombre;
     }
@@ -45,7 +43,6 @@ public class Departamento {
     }
 
 
-    // ---------- docentes ----------
     public List<Docente> getDocentes() {
         return docentes;
     }
@@ -103,7 +100,6 @@ public class Departamento {
     }
 
 
-    // puntaje del departamento en un anio: suma de los puntajes de sus docentes
     public int calcularPuntaje(int anio) {
         int total = 0;
         for (Docente d : docentes) {
@@ -113,7 +109,6 @@ public class Departamento {
     }
 
 
-    // cursos de ese anio cuyo responsable es un docente del departamento
     public int contarCursosImpartidos(int anio, List<CursoPosgrado> cursos) {
         int total = 0;
         for (CursoPosgrado c : cursos) {
@@ -125,7 +120,6 @@ public class Departamento {
     }
 
 
-    // inscripciones de los docentes del departamento en cursos de ese anio
     public int contarCursosRecibidos(int anio) {
         int total = 0;
         for (Docente d : docentes) {

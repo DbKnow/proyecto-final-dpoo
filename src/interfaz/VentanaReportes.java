@@ -20,12 +20,7 @@ import logica.LineaInvestigacion;
 import logica.PlanMaestria;
 import logica.Vicedecanato;
 
-/**
- * Ventana de los reportes R1 a R6.
- * Segun el reporte elegido cambia el dato que se pide y las columnas de la tabla.
- *
- * NOTA: por ahora solo estan hechos R1 y R2, los demas muestran un aviso.
- */
+
 public class VentanaReportes extends JFrame {
 
 	private JPanel contentPane;
@@ -39,7 +34,7 @@ public class VentanaReportes extends JFrame {
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
 
-	// Columnas de la tabla para cada reporte (mismo orden que el combo)
+	
 	private String[][] columnas = {
 			{ "Departamento", "Puntaje", "Cursos impartidos", "Cursos recibidos", "Cr\u00e9ditos obtenidos" },
 			{ "Docente", "Cr\u00e9ditos obtenidos", "Cr\u00e9ditos del plan", "Faltantes", "Estado" },
@@ -78,7 +73,6 @@ public class VentanaReportes extends JFrame {
 		cbReporte.setBounds(80, 11, 320, 20);
 		contentPane.add(cbReporte);
 
-		// Dato que pide el reporte: segun el caso se usa el campo de texto o el combo
 		lblParametro = new JLabel("A\u00f1o:");
 		lblParametro.setBounds(10, 45, 70, 14);
 		contentPane.add(lblParametro);
@@ -91,7 +85,6 @@ public class VentanaReportes extends JFrame {
 		cbParametro.setBounds(80, 42, 320, 20);
 		contentPane.add(cbParametro);
 
-		// Solo para R6, que pide un rango de anos
 		lblHasta = new JLabel("Hasta:");
 		lblHasta.setBounds(180, 45, 50, 14);
 		contentPane.add(lblHasta);
@@ -147,10 +140,9 @@ public class VentanaReportes extends JFrame {
 		cambiarReporte();
 	}
 
-	// R1: una fila por departamento con su actividad en el anio escrito
+	
 	private void mostrarR1() {
 		int anio = Integer.parseInt(txtParametro.getText().trim());
-		// cada fila ya viene en el orden de las columnas de la tabla
 		for (Object[] fila : vicedecanato.reporteActividadDepartamentos(anio)) {
 			modelo.addRow(fila);
 		}
@@ -159,7 +151,7 @@ public class VentanaReportes extends JFrame {
 		}
 	}
 
-	// R2: una fila por docente matriculado en el plan elegido
+	
 	private void mostrarR2() {
 		if (cbParametro.getSelectedIndex() == -1) {
 			JOptionPane.showMessageDialog(null, "No hay planes de maestr\u00eda registrados.");
@@ -174,11 +166,10 @@ public class VentanaReportes extends JFrame {
 		}
 	}
 
-	// Ajusta los campos y las columnas segun el reporte elegido
+	
 	private void cambiarReporte() {
 		int r = cbReporte.getSelectedIndex();
 
-		// Primero se ocultan todos y luego se muestran los que hacen falta
 		lblParametro.setVisible(false);
 		txtParametro.setVisible(false);
 		cbParametro.setVisible(false);
@@ -188,39 +179,38 @@ public class VentanaReportes extends JFrame {
 		txtParametro.setText("");
 		txtHasta.setText("");
 
-		if (r == 0) { // R1: un ano
+		if (r == 0) { 
 			lblParametro.setText("A\u00f1o:");
 			lblParametro.setVisible(true);
 			txtParametro.setVisible(true);
-		} else if (r == 1) { // R2: un plan de maestria
+		} else if (r == 1) { 
 			lblParametro.setText("Plan:");
 			lblParametro.setVisible(true);
 			for (PlanMaestria p : vicedecanato.getPlanes()) {
 				cbParametro.addItem("Plan " + p.getId());
 			}
 			cbParametro.setVisible(true);
-		} else if (r == 3) { // R4: un curso
+		} else if (r == 3) { 
 			lblParametro.setText("Curso:");
 			lblParametro.setVisible(true);
 			for (CursoPosgrado c : vicedecanato.getCursos()) {
 				cbParametro.addItem(c.getTema());
 			}
 			cbParametro.setVisible(true);
-		} else if (r == 4) { // R5: una linea de investigacion
+		} else if (r == 4) { 
 			lblParametro.setText("L\u00ednea:");
 			lblParametro.setVisible(true);
 			for (LineaInvestigacion l : vicedecanato.getLineas()) {
 				cbParametro.addItem(l.getNombre());
 			}
 			cbParametro.setVisible(true);
-		} else if (r == 5) { // R6: rango de anos
+		} else if (r == 5) { 
 			lblParametro.setText("Desde:");
 			lblParametro.setVisible(true);
 			txtParametro.setVisible(true);
 			lblHasta.setVisible(true);
 			txtHasta.setVisible(true);
 		}
-		// R3 (r == 2) no pide ningun dato
 
 		modelo.setRowCount(0);
 		modelo.setColumnIdentifiers(columnas[r]);

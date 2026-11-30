@@ -19,9 +19,7 @@ import javax.swing.table.DefaultTableModel;
 import logica.Estudiante;
 import logica.Vicedecanato;
 
-/**
- * Ventana para agregar, modificar y eliminar estudiantes.
- */
+
 public class VentanaEstudiantes extends JFrame {
 
 	private JPanel contentPane;
@@ -96,7 +94,6 @@ public class VentanaEstudiantes extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el estudiante?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
-					// la logica tambien lo quita de las lineas donde participa
 					vicedecanato.eliminarEstudiante(vicedecanato.getEstudiantes().get(fila));
 					cargarTabla();
 					txtNombre.setText("");
