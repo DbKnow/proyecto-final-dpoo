@@ -11,7 +11,7 @@ public class CursoPosgrado {
     private int creditos;
     private int anio;
     private Docente responsable;
-    private ArrayList<InscripcionCurso> inscripciones;
+    private ArrayList<InscripcionCurso> inscripciones = new ArrayList<>();
 
 
     public CursoPosgrado(int id, String tema, String objetivos, int creditos, int anio, Docente responsable) {
@@ -21,7 +21,6 @@ public class CursoPosgrado {
         setCreditos(creditos);
         setAnio(anio);
         setResponsable(responsable);
-        this.inscripciones = new ArrayList<>();
     }
 
 
@@ -45,7 +44,7 @@ public class CursoPosgrado {
 
     public void setTema(String tema) {
         if (tema == null || tema.trim().isEmpty()) {
-            throw new IllegalArgumentException("El tema no puede ser nulo ni vacío.");
+            throw new IllegalArgumentException("El tema no puede ser nulo ni vac\u00edo.");
         }
         if (tema.trim().length() > 150) {
             throw new IllegalArgumentException("El tema no puede superar los 150 caracteres.");
@@ -61,7 +60,7 @@ public class CursoPosgrado {
 
     public void setObjetivos(String objetivos) {
         if (objetivos == null || objetivos.trim().isEmpty()) {
-            throw new IllegalArgumentException("Los objetivos no pueden ser nulos ni vacíos.");
+            throw new IllegalArgumentException("Los objetivos no pueden ser nulos ni vac\u00edos.");
         }
         if (objetivos.trim().length() > 500) {
             throw new IllegalArgumentException("Los objetivos no pueden superar los 500 caracteres.");
@@ -77,7 +76,7 @@ public class CursoPosgrado {
 
     public void setCreditos(int creditos) {
         if (creditos <= 0) {
-            throw new IllegalArgumentException("Los créditos deben ser un entero positivo.");
+            throw new IllegalArgumentException("Los cr\u00e9ditos deben ser un entero positivo.");
         }
         this.creditos = creditos;
     }
@@ -91,7 +90,7 @@ public class CursoPosgrado {
     public void setAnio(int anio) {
         int anioActual = java.time.Year.now().getValue();
         if (anio < 1900 || anio > anioActual) {
-            throw new IllegalArgumentException("El año debe estar entre 1900 y " + anioActual + ".");
+            throw new IllegalArgumentException("El a\u00f1o debe estar entre 1900 y " + anioActual + ".");
         }
         this.anio = anio;
     }
@@ -111,6 +110,10 @@ public class CursoPosgrado {
             throw new IllegalArgumentException("El responsable debe ser Doctor.");
         }
 
+        if (estaInscrito(responsable)) {
+            throw new IllegalArgumentException("El responsable no puede estar inscrito en su propio curso.");
+        }
+
         this.responsable = responsable;
     }
 
@@ -122,11 +125,15 @@ public class CursoPosgrado {
 
     public void setInscripciones(InscripcionCurso inscripcion) {
         if (inscripcion == null) {
-            throw new IllegalArgumentException("La inscripción no puede ser nula.");
+            throw new IllegalArgumentException("La inscripci\u00f3n no puede ser nula.");
         }
 
         if (inscripcion.getCurso() != this) {
-            throw new IllegalArgumentException("La inscripción pertenece a otro curso.");
+            throw new IllegalArgumentException("La inscripci\u00f3n pertenece a otro curso.");
+        }
+
+        if (estaInscrito(inscripcion.getParticipante())) {
+            throw new IllegalArgumentException("El docente ya est\u00e1 inscrito en este curso.");
         }
 
         inscripciones.add(inscripcion);
@@ -138,14 +145,17 @@ public class CursoPosgrado {
             throw new IllegalArgumentException("El docente no puede ser nulo.");
         }
 
-        for (InscripcionCurso inscripcion : inscripciones) {
-            if (inscripcion.getParticipante().getId() == docente.getId()) {
-                throw new IllegalArgumentException("El docente ya está inscrito en este curso.");
-            }
+        if (docente == responsable) {
+            throw new IllegalArgumentException("El responsable no puede inscribirse en su propio curso.");
         }
 
+        if (estaInscrito(docente)) {
+            throw new IllegalArgumentException("El docente ya est\u00e1 inscrito en este curso.");
+        }
+
+        // el id se genera en el vicedecanato para que no se repita al dar bajas
         InscripcionCurso inscripcion = new InscripcionCurso(
-            inscripciones.size() + 1, docente, 0, this
+            Vicedecanato.getInstancia().generarId(), docente, 0, this
         );
 
         inscripciones.add(inscripcion);
@@ -163,11 +173,12 @@ public class CursoPosgrado {
         for (InscripcionCurso inscripcion : inscripciones) {
             if (inscripcion.getParticipante().getId() == docente.getId()) {
                 inscripcionEliminar = inscripcion;
+                break;
             }
         }
 
         if (inscripcionEliminar == null) {
-            throw new IllegalArgumentException("El docente no está inscrito en este curso.");
+            throw new IllegalArgumentException("El docente no est\u00e1 inscrito en este curso.");
         }
 
         inscripciones.remove(inscripcionEliminar);
@@ -194,7 +205,29 @@ public class CursoPosgrado {
         }
 
         if (!encontrado) {
-            throw new IllegalArgumentException("El docente no está inscrito en este curso.");
+            throw new IllegalArgumentException("El docente no est\u00e1 inscrito en este curso.");
         }
+    }
+
+
+    public boolean estaInscrito(Docente docente) {
+        if (docente == null) {
+            return false;
+        }
+        for (InscripcionCurso inscripcion : inscripciones) {
+            if (inscripcion.getParticipante().getId() == docente.getId()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    // se usa al eliminar el curso: quita las inscripciones de cada docente
+    public void eliminarTodasLasInscripciones() {
+        for (InscripcionCurso inscripcion : inscripciones) {
+            inscripcion.getParticipante().getInscripciones().remove(inscripcion);
+        }
+        inscripciones.clear();
     }
 }
