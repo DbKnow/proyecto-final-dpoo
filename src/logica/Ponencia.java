@@ -10,6 +10,15 @@ public class Ponencia implements IPuntuable{
 	private Date fecha;
 	private String isbn;
 	
+	
+	public Ponencia(int id, String nombre, String lugar, Date fecha, String isbn) {
+		setId(id);
+		setNombre(nombre);
+		setLugar(lugar);
+		setFecha(fecha);
+		setIsbn(isbn);
+	}
+	
 		// ---------- id ----------
 		public int getId() {
 			return id;
@@ -29,7 +38,7 @@ public class Ponencia implements IPuntuable{
 	 
 		public void setNombre(String nombre) {
 			if (nombre == null || nombre.trim().isEmpty()) {
-				throw new IllegalArgumentException("El nombre no puede ser nulo ni vacÌo.");
+				throw new IllegalArgumentException("El nombre no puede ser nulo ni vac√≠o.");
 			}
 			if (nombre.trim().length() > 100) {
 				throw new IllegalArgumentException("El nombre no puede superar los 100 caracteres.");
@@ -44,7 +53,7 @@ public class Ponencia implements IPuntuable{
 	 
 		public void setLugar(String lugar) {
 			if (lugar == null || lugar.trim().isEmpty()) {
-				throw new IllegalArgumentException("El lugar no puede ser nulo ni vacÌo.");
+				throw new IllegalArgumentException("El lugar no puede ser nulo ni vac√≠o.");
 			}
 			if (lugar.trim().length() > 100) {
 				throw new IllegalArgumentException("El lugar no puede superar los 100 caracteres.");
@@ -74,28 +83,28 @@ public class Ponencia implements IPuntuable{
 	 
 		public void setIsbn(String isbn) {
 			if (isbn == null || isbn.trim().isEmpty()) {
-				throw new IllegalArgumentException("El ISBN no puede ser nulo ni vacÌo.");
+				throw new IllegalArgumentException("El ISBN no puede ser nulo ni vac√≠o.");
 			}
 			// Se permiten guiones y espacios como separadores
 			String limpio = isbn.replaceAll("[-\\s]", "").toUpperCase();
 	 
 			if (limpio.length() == 10) {
 				if (!esIsbn10Valido(limpio)) {
-					throw new IllegalArgumentException("El ISBN-10 no es v·lido.");
+					throw new IllegalArgumentException("El ISBN-10 no es v√°lido.");
 				}
 			} else if (limpio.length() == 13) {
 				if (!esIsbn13Valido(limpio)) {
-					throw new IllegalArgumentException("El ISBN-13 no es v·lido.");
+					throw new IllegalArgumentException("El ISBN-13 no es v√°lido.");
 				}
 			} else {
-				throw new IllegalArgumentException("El ISBN debe tener 10 o 13 dÌgitos.");
+				throw new IllegalArgumentException("El ISBN debe tener 10 o 13 d√≠gitos.");
 			}
 			this.isbn = limpio;
 		}
 	 
 		// ---------- auxiliares ----------
 		private boolean esIsbn10Valido(String s) {
-			// 9 dÌgitos + dÌgito de control (0-9 o X)
+			// 9 d√≠gitos + d√≠gito de control (0-9 o X)
 			if (!s.matches("\\d{9}[\\dX]")) {
 				return false;
 			}
@@ -124,7 +133,6 @@ public class Ponencia implements IPuntuable{
 	
 	@Override
 	public int calcularPuntos() {
-		// TODO Auto-generated method stub
 		return 1;
 	}
 }

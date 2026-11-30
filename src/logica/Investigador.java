@@ -27,7 +27,7 @@ public abstract class Investigador {
 	 
 		public void setNombre(String nombre) {
 			if (nombre == null || nombre.trim().isEmpty()) {
-				throw new IllegalArgumentException("El nombre no puede ser nulo ni vacÌo.");
+				throw new IllegalArgumentException("El nombre no puede ser nulo ni vac√≠o.");
 			}
 			if (nombre.trim().length() > 100) {
 				throw new IllegalArgumentException("El nombre no puede superar los 100 caracteres.");
@@ -70,13 +70,17 @@ public abstract class Investigador {
 		    }
 
 		    if (!resultados.remove(resultado)) {
-		        throw new IllegalArgumentException("El resultado no est· asociado a este investigador.");
+		        throw new IllegalArgumentException("El resultado no est√° asociado a este investigador.");
 		    }
 		}
 		
 	
+	// suma los puntos de todos los resultados del investigador
 	public int calcularPuntaje(){
-		return 0;
-		
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			total += r.calcularPuntos();
+		}
+		return total;
 	}
 }

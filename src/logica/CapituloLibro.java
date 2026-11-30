@@ -12,6 +12,17 @@ public class CapituloLibro implements IPuntuable{
 	private int volumen;
 	
 	
+	public CapituloLibro(int id, String titulo, String nombreLibro, String editorial, String issn, int volumen,
+			ArrayList<String> editores) {
+		setId(id);
+		setTitulo(titulo);
+		setNombreLibro(nombreLibro);
+		setEditorial(editorial);
+		setIssn(issn);
+		setVolumen(volumen);
+		setEditores(editores);
+	}
+	
 	
 	// ---------- id ----------
 		public int getId() {
@@ -32,10 +43,10 @@ public class CapituloLibro implements IPuntuable{
 	 
 		public void setTitulo(String titulo) {
 			if (titulo == null || titulo.trim().isEmpty()) {
-				throw new IllegalArgumentException("El título no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El tÃ­tulo no puede ser nulo ni vacÃ­o.");
 			}
 			if (titulo.trim().length() > 150) {
-				throw new IllegalArgumentException("El título no puede superar los 150 caracteres.");
+				throw new IllegalArgumentException("El tÃ­tulo no puede superar los 150 caracteres.");
 			}
 			this.titulo = titulo.trim();
 		}
@@ -52,9 +63,12 @@ public class CapituloLibro implements IPuntuable{
 			ArrayList<String> copia = new ArrayList<>();
 			for (String editor : editores) {
 				if (editor == null || editor.trim().isEmpty()) {
-					throw new IllegalArgumentException("Los editores no pueden ser nulos ni vacíos.");
+					throw new IllegalArgumentException("Los editores no pueden ser nulos ni vacÃ­os.");
 				}
 				copia.add(editor.trim());
+			}
+			if (copia.isEmpty()) {
+				throw new IllegalArgumentException("El capÃ­tulo debe tener al menos un editor.");
 			}
 			this.editores = copia;
 		}
@@ -66,7 +80,7 @@ public class CapituloLibro implements IPuntuable{
 	 
 		public void setEditorial(String editorial) {
 			if (editorial == null || editorial.trim().isEmpty()) {
-				throw new IllegalArgumentException("La editorial no puede ser nula ni vacía.");
+				throw new IllegalArgumentException("La editorial no puede ser nula ni vacÃ­a.");
 			}
 			if (editorial.trim().length() > 100) {
 				throw new IllegalArgumentException("La editorial no puede superar los 100 caracteres.");
@@ -81,15 +95,15 @@ public class CapituloLibro implements IPuntuable{
 	 
 		public void setIssn(String issn) {
 			if (issn == null || issn.trim().isEmpty()) {
-				throw new IllegalArgumentException("El ISSN no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El ISSN no puede ser nulo ni vacÃ­o.");
 			}
 			// Acepta "12345679" o "1234-5679"
 			String limpio = issn.replaceAll("[-\\s]", "").toUpperCase();
 			if (!limpio.matches("\\d{7}[\\dX]")) {
-				throw new IllegalArgumentException("El ISSN debe tener 8 caracteres: 7 dígitos y un dígito de control (0-9 o X).");
+				throw new IllegalArgumentException("El ISSN debe tener 8 caracteres: 7 dÃ­gitos y un dÃ­gito de control (0-9 o X).");
 			}
 			if (!esIssnValido(limpio)) {
-				throw new IllegalArgumentException("El dígito de control del ISSN no es válido.");
+				throw new IllegalArgumentException("El dÃ­gito de control del ISSN no es vÃ¡lido.");
 			}
 			this.issn = limpio.substring(0, 4) + "-" + limpio.substring(4); // formato NNNN-NNNC
 		}
@@ -101,7 +115,7 @@ public class CapituloLibro implements IPuntuable{
 	 
 		public void setNombreLibro(String nombreLibro) {
 			if (nombreLibro == null || nombreLibro.trim().isEmpty()) {
-				throw new IllegalArgumentException("El nombre del libro no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El nombre del libro no puede ser nulo ni vacÃ­o.");
 			}
 			if (nombreLibro.trim().length() > 150) {
 				throw new IllegalArgumentException("El nombre del libro no puede superar los 150 caracteres.");
