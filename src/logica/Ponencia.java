@@ -1,6 +1,7 @@
 package logica;
 
 
+import java.util.Calendar;
 import java.util.Date;
 
 public class Ponencia implements IPuntuable{
@@ -129,6 +130,14 @@ public class Ponencia implements IPuntuable{
 			return suma % 10 == 0;
 		}
 	
+	
+	
+	@Override
+	public int getAnio() {
+		Calendar c = Calendar.getInstance();
+		c.setTime(fecha);
+		return c.get(Calendar.YEAR);
+	}
 	
 	
 	@Override

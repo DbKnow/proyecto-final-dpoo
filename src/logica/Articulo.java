@@ -27,7 +27,6 @@ public class Articulo implements IPuntuable{
 	}
 	
 	
-	public Articulo(){}
 	// ---------- id ----------
 		public int getId() {
 			return id;
@@ -116,6 +115,12 @@ public class Articulo implements IPuntuable{
 			}
 			this.grupoImpacto = grupoImpacto;
 		}
+	
+	
+	@Override
+	public int getAnio() {
+		return anioPublicacion;
+	}
 	
 	
 	@Override

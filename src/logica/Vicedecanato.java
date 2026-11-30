@@ -348,6 +348,35 @@ public class Vicedecanato {
 		resultados.remove(r);
 	}
 
+	// ================= Reportes =================
+
+	// R1: actividad investigativa y de posgrado de cada departamento en un anio
+	public ArrayList<ReporteDepartamento> reporteActividadDepartamentos(int anio) {
+		int anioActual = java.time.Year.now().getValue();
+		if (anio < 1900 || anio > anioActual) {
+			throw new IllegalArgumentException("El a\u00f1o debe estar entre 1900 y " + anioActual + ".");
+		}
+		ArrayList<ReporteDepartamento> lista = new ArrayList<ReporteDepartamento>();
+		for (Departamento d : departamentos) {
+			lista.add(new ReporteDepartamento(d, d.calcularPuntaje(anio), d.contarCursosImpartidos(anio, cursos),
+					d.contarCursosRecibidos(anio), d.calcularCreditosObtenidos(anio)));
+		}
+		return lista;
+	}
+
+	// R2: docentes matriculados en un plan y si pueden defender la maestria
+	public ArrayList<ReporteDefensa> reporteHabilitadosDefensa(PlanMaestria plan) {
+		if (plan == null) {
+			throw new IllegalArgumentException("Debe seleccionar un plan de maestr\u00eda.");
+		}
+		ArrayList<ReporteDefensa> lista = new ArrayList<ReporteDefensa>();
+		for (Docente d : plan.getMatriculados()) {
+			lista.add(new ReporteDefensa(d, plan.calcularCreditosObtenidos(d), plan.calcularCreditosTotales(),
+					plan.calcularCreditosFaltantes(d), plan.puedeDefender(d)));
+		}
+		return lista;
+	}
+
 	// ================= Consultas =================
 
 	public ArrayList<Docente> getDocentes() {

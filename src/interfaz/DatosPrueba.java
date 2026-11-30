@@ -68,7 +68,7 @@ public class DatosPrueba {
 		ArrayList<String> editores = new ArrayList<String>();
 		editores.add("Pedro \u00c1lvarez");
 		CapituloLibro capitulo = new CapituloLibro(v.generarId(), "M\u00e9todos num\u00e9ricos en la ingenier\u00eda",
-				"Avances en matem\u00e1tica aplicada", "Editorial Universitaria", "0317-8471", 3, editores);
+				"Avances en matem\u00e1tica aplicada", "Editorial Universitaria", "0317-8471", 3, 2025, editores);
 		v.agregarResultado(capitulo);
 		lidia.agregarResultado(capitulo);
 

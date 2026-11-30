@@ -141,19 +141,33 @@ public class PlanMaestria {
             }
         }
 
-        int creditosObtenidos = 0;
+        // un plan sin cursos no permite defender a nadie
+        return estaMatriculado && !cursos.isEmpty() && calcularCreditosObtenidos(matriculado) >= calcularCreditosTotales();
+    }
 
-        if (estaMatriculado) {
-            for (CursoPosgrado curso : cursos) {
-                for (InscripcionCurso inscripcion : curso.getInscripciones()) {
-                    if (inscripcion.getParticipante().getId() == matriculado.getId()) {
-                        creditosObtenidos += inscripcion.getCreditosObtenidos();
-                    }
+
+    // creditos que el docente tiene aprobados en los cursos de este plan
+    public int calcularCreditosObtenidos(Docente docente) {
+        if (docente == null) {
+            throw new IllegalArgumentException("El docente no puede ser nulo.");
+        }
+        int creditosObtenidos = 0;
+        for (CursoPosgrado curso : cursos) {
+            for (InscripcionCurso inscripcion : curso.getInscripciones()) {
+                if (inscripcion.getParticipante().getId() == docente.getId()) {
+                    creditosObtenidos += inscripcion.getCreditosObtenidos();
                 }
             }
         }
+        return creditosObtenidos;
+    }
 
-        // un plan sin cursos no permite defender a nadie
-        return estaMatriculado && !cursos.isEmpty() && creditosObtenidos >= calcularCreditosTotales();
+
+    public int calcularCreditosFaltantes(Docente docente) {
+        int faltan = calcularCreditosTotales() - calcularCreditosObtenidos(docente);
+        if (faltan < 0) {
+            faltan = 0;
+        }
+        return faltan;
     }
 }

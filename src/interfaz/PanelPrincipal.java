@@ -4,6 +4,8 @@ import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -12,11 +14,19 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * Menu principal de la aplicacion.
+ * Cada boton abre la ventana de una parte del sistema.
+ */
 public class PanelPrincipal extends JFrame {
 
 	private JPanel contentPane;
 
+	/**
+	 * Inicia la aplicacion.
+	 */
 	public static void main(String[] args) {
+		// Se cargan los datos de ejemplo antes de mostrar el menu
 		DatosPrueba.cargar();
 
 		EventQueue.invokeLater(new Runnable() {
@@ -31,16 +41,18 @@ public class PanelPrincipal extends JFrame {
 		});
 	}
 
-
+	/**
+	 * Crea la ventana.
+	 */
 	public PanelPrincipal() {
 		setTitle("Men\u00fa principal");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 360, 470);
 		setResizable(false);
-		setLocationRelativeTo(null); 
+		setLocationRelativeTo(null); // centrada en la pantalla
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		contentPane.setLayout(null); 
+		contentPane.setLayout(null); // posiciones fijas con setBounds
 		setContentPane(contentPane);
 
 		JLabel lblTitulo = new JLabel("Control de la Actividad Investigativa");
@@ -57,7 +69,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnDepartamentos = new JButton("Departamentos");
 		btnDepartamentos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaDepartamentos().setVisible(true);
+				abrir(new VentanaDepartamentos());
 			}
 		});
 		btnDepartamentos.setBounds(62, 70, 220, 25);
@@ -66,7 +78,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnDocentes = new JButton("Docentes");
 		btnDocentes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaDocentes().setVisible(true);
+				abrir(new VentanaDocentes());
 			}
 		});
 		btnDocentes.setBounds(62, 103, 220, 25);
@@ -75,7 +87,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnEstudiantes = new JButton("Estudiantes");
 		btnEstudiantes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaEstudiantes().setVisible(true);
+				abrir(new VentanaEstudiantes());
 			}
 		});
 		btnEstudiantes.setBounds(62, 136, 220, 25);
@@ -84,7 +96,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnLineas = new JButton("L\u00edneas de investigaci\u00f3n");
 		btnLineas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaLineas().setVisible(true);
+				abrir(new VentanaLineas());
 			}
 		});
 		btnLineas.setBounds(62, 169, 220, 25);
@@ -93,7 +105,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnResultados = new JButton("Resultados investigativos");
 		btnResultados.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaResultados().setVisible(true);
+				abrir(new VentanaResultados());
 			}
 		});
 		btnResultados.setBounds(62, 202, 220, 25);
@@ -102,7 +114,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnCursos = new JButton("Cursos de posgrado");
 		btnCursos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaCursos().setVisible(true);
+				abrir(new VentanaCursos());
 			}
 		});
 		btnCursos.setBounds(62, 235, 220, 25);
@@ -111,7 +123,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnPlanes = new JButton("Planes de maestr\u00eda");
 		btnPlanes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaPlanes().setVisible(true);
+				abrir(new VentanaPlanes());
 			}
 		});
 		btnPlanes.setBounds(62, 268, 220, 25);
@@ -120,7 +132,7 @@ public class PanelPrincipal extends JFrame {
 		JButton btnReportes = new JButton("Reportes");
 		btnReportes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaReportes().setVisible(true);
+				abrir(new VentanaReportes());
 			}
 		});
 		btnReportes.setBounds(62, 301, 220, 25);
@@ -134,5 +146,17 @@ public class PanelPrincipal extends JFrame {
 		});
 		btnSalir.setBounds(62, 360, 220, 25);
 		contentPane.add(btnSalir);
+	}
+
+	// Abre una ventana y esconde el menu mientras esta abierta.
+	// Asi solo hay una ventana a la vez y los combos siempre tienen los datos al dia.
+	private void abrir(JFrame ventana) {
+		ventana.addWindowListener(new WindowAdapter() {
+			public void windowClosed(WindowEvent e) {
+				setVisible(true);
+			}
+		});
+		setVisible(false);
+		ventana.setVisible(true);
 	}
 }

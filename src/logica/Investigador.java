@@ -83,4 +83,15 @@ public abstract class Investigador {
 		}
 		return total;
 	}
+	
+	// suma solo los puntos de los resultados de un anio
+	public int calcularPuntaje(int anio){
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			if (r.getAnio() == anio) {
+				total += r.calcularPuntos();
+			}
+		}
+		return total;
+	}
 }

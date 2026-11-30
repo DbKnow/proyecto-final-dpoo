@@ -1,5 +1,6 @@
 package logica;
 
+import java.time.Year;
 import java.util.ArrayList;
 
 public class CapituloLibro implements IPuntuable{
@@ -10,16 +11,18 @@ public class CapituloLibro implements IPuntuable{
 	private String issn;
 	private String nombreLibro;
 	private int volumen;
+	private int anio;
 	
 	
 	public CapituloLibro(int id, String titulo, String nombreLibro, String editorial, String issn, int volumen,
-			ArrayList<String> editores) {
+			int anio, ArrayList<String> editores) {
 		setId(id);
 		setTitulo(titulo);
 		setNombreLibro(nombreLibro);
 		setEditorial(editorial);
 		setIssn(issn);
 		setVolumen(volumen);
+		setAnio(anio);
 		setEditores(editores);
 	}
 	
@@ -133,6 +136,20 @@ public class CapituloLibro implements IPuntuable{
 				throw new IllegalArgumentException("El volumen debe ser un entero positivo.");
 			}
 			this.volumen = volumen;
+		}
+	 
+		// ---------- anio ----------
+		@Override
+		public int getAnio() {
+			return anio;
+		}
+	 
+		public void setAnio(int anio) {
+			int anioActual = Year.now().getValue();
+			if (anio < 1900 || anio > anioActual) {
+				throw new IllegalArgumentException("El a\u00f1o debe estar entre 1900 y " + anioActual + ".");
+			}
+			this.anio = anio;
 		}
 	 
 		// ---------- auxiliar ----------

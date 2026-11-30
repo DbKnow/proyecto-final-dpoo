@@ -24,7 +24,10 @@ import logica.Docente;
 import logica.InscripcionCurso;
 import logica.Vicedecanato;
 
-
+/**
+ * Ventana de los cursos de posgrado.
+ * Arriba se gestionan los cursos y abajo las inscripciones del curso seleccionado.
+ */
 public class VentanaCursos extends JFrame {
 
 	private JPanel contentPane;
@@ -41,7 +44,9 @@ public class VentanaCursos extends JFrame {
 	private DefaultTableModel modeloInscripciones;
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
+	// Solo los doctores pueden ser responsables de un curso
 	private ArrayList<Docente> doctores;
+	// Todos los docentes pueden inscribirse
 	private ArrayList<Docente> docentes;
 
 	public VentanaCursos() {
@@ -55,6 +60,7 @@ public class VentanaCursos extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
+		// ---------- Parte de arriba: los cursos ----------
 		JLabel lblTema = new JLabel("Tema:");
 		lblTema.setBounds(10, 14, 80, 14);
 		contentPane.add(lblTema);
@@ -109,6 +115,8 @@ public class VentanaCursos extends JFrame {
 							doctores.get(cbResponsable.getSelectedIndex()));
 					vicedecanato.agregarCurso(c);
 					cargarTablaCursos();
+					modeloInscripciones.setRowCount(0);
+					limpiar();
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "Los cr\u00e9ditos y el a\u00f1o deben ser n\u00fameros enteros.", "Error",
 							JOptionPane.ERROR_MESSAGE);
@@ -128,14 +136,18 @@ public class VentanaCursos extends JFrame {
 					JOptionPane.showMessageDialog(null, "Seleccione un curso de la tabla.");
 					return;
 				}
+				if (cbResponsable.getSelectedIndex() == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un responsable.");
+					return;
+				}
 				try {
 					CursoPosgrado c = vicedecanato.getCursos().get(fila);
-					c.setTema(txtTema.getText());
-					c.setObjetivos(txtObjetivos.getText());
-					c.setCreditos(Integer.parseInt(txtCreditos.getText().trim()));
-					c.setAnio(Integer.parseInt(txtAnio.getText().trim()));
-					c.setResponsable(doctores.get(cbResponsable.getSelectedIndex()));
+					// la logica valida todos los datos antes de cambiar el curso
+					vicedecanato.modificarCurso(c, txtTema.getText(), txtObjetivos.getText(),
+							Integer.parseInt(txtCreditos.getText().trim()), Integer.parseInt(txtAnio.getText().trim()),
+							doctores.get(cbResponsable.getSelectedIndex()));
 					cargarTablaCursos();
+					tablaCursos.setRowSelectionInterval(fila, fila);
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "Los cr\u00e9ditos y el a\u00f1o deben ser n\u00fameros enteros.", "Error",
 							JOptionPane.ERROR_MESSAGE);
@@ -158,9 +170,11 @@ public class VentanaCursos extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el curso?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
+					// la logica tambien lo quita de los planes y borra sus inscripciones
 					vicedecanato.eliminarCurso(vicedecanato.getCursos().get(fila));
 					cargarTablaCursos();
 					modeloInscripciones.setRowCount(0);
+					limpiar();
 				}
 			}
 		});
@@ -178,6 +192,7 @@ public class VentanaCursos extends JFrame {
 			}
 		};
 		tablaCursos = new JTable(modeloCursos);
+		// Al seleccionar un curso se cargan sus datos y sus inscripciones
 		tablaCursos.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tablaCursos.getSelectedRow();
@@ -194,6 +209,7 @@ public class VentanaCursos extends JFrame {
 		});
 		scrollCursos.setViewportView(tablaCursos);
 
+		// ---------- Parte de abajo: inscripciones del curso seleccionado ----------
 		JLabel lblInscripciones = new JLabel("Inscripciones del curso seleccionado");
 		lblInscripciones.setFont(new Font("Tahoma", Font.BOLD, 11));
 		lblInscripciones.setBounds(10, 238, 300, 14);
@@ -259,7 +275,23 @@ public class VentanaCursos extends JFrame {
 		JButton btnDarBaja = new JButton("Dar de baja");
 		btnDarBaja.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "Funcionalidad no implementada todav\u00eda.");
+				CursoPosgrado c = cursoSeleccionado();
+				if (c == null || cbDocente.getSelectedIndex() == -1) {
+					return;
+				}
+				Docente d = docentes.get(cbDocente.getSelectedIndex());
+				int respuesta = JOptionPane.showConfirmDialog(null,
+						"\u00bfDesea dar de baja a " + d.getNombre() + " del curso?", "Confirmar",
+						JOptionPane.YES_NO_OPTION);
+				if (respuesta == JOptionPane.YES_OPTION) {
+					try {
+						c.darDeBaja(d);
+						cargarTablaInscripciones();
+						txtNota.setText("");
+					} catch (IllegalArgumentException ex) {
+						JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+					}
+				}
 			}
 		});
 		btnDarBaja.setBounds(242, 294, 110, 23);
@@ -276,6 +308,7 @@ public class VentanaCursos extends JFrame {
 			}
 		};
 		tablaInscripciones = new JTable(modeloInscripciones);
+		// Al hacer clic en una inscripcion se selecciona ese docente en el combo
 		tablaInscripciones.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tablaInscripciones.getSelectedRow();
@@ -298,6 +331,7 @@ public class VentanaCursos extends JFrame {
 		btnVolver.setBounds(554, 567, 100, 23);
 		contentPane.add(btnVolver);
 
+		// Se llenan los combos
 		doctores = vicedecanato.getDoctores();
 		for (Docente d : doctores) {
 			cbResponsable.addItem(d.getNombre());
@@ -309,6 +343,7 @@ public class VentanaCursos extends JFrame {
 		cargarTablaCursos();
 	}
 
+	// Devuelve el curso marcado en la tabla, o avisa si no hay ninguno
 	private CursoPosgrado cursoSeleccionado() {
 		int fila = tablaCursos.getSelectedRow();
 		if (fila == -1) {
@@ -316,6 +351,13 @@ public class VentanaCursos extends JFrame {
 			return null;
 		}
 		return vicedecanato.getCursos().get(fila);
+	}
+
+	private void limpiar() {
+		txtTema.setText("");
+		txtObjetivos.setText("");
+		txtCreditos.setText("");
+		txtAnio.setText("");
 	}
 
 	private void cargarTablaCursos() {

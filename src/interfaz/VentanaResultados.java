@@ -57,6 +57,7 @@ public class VentanaResultados extends JFrame {
 	private JTextField txtEditorialCap;
 	private JTextField txtIssnCap;
 	private JTextField txtVolumenCap;
+	private JTextField txtAnioCap;
 	private JTextField txtEditoresCap;
 
 	// Campos de la ponencia
@@ -216,6 +217,7 @@ public class VentanaResultados extends JFrame {
 						c.setEditorial(nuevo.getEditorial());
 						c.setIssn(nuevo.getIssn());
 						c.setVolumen(nuevo.getVolumen());
+						c.setAnio(nuevo.getAnio());
 						c.setEditores(nuevo.getEditores());
 					} else {
 						Ponencia p = (Ponencia) r;
@@ -392,6 +394,13 @@ public class VentanaResultados extends JFrame {
 		txtVolumenCap.setBounds(70, 56, 60, 20);
 		panelCapitulo.add(txtVolumenCap);
 
+		JLabel lblAnioCap = new JLabel("A\u00f1o:");
+		lblAnioCap.setBounds(150, 59, 40, 14);
+		panelCapitulo.add(lblAnioCap);
+		txtAnioCap = new JTextField();
+		txtAnioCap.setBounds(190, 56, 60, 20);
+		panelCapitulo.add(txtAnioCap);
+
 		JLabel lblEditores = new JLabel("Editores (separados por coma):");
 		lblEditores.setBounds(0, 87, 190, 14);
 		panelCapitulo.add(lblEditores);
@@ -461,7 +470,8 @@ public class VentanaResultados extends JFrame {
 			}
 		}
 		return new CapituloLibro(id, txtTituloCap.getText(), txtLibroCap.getText(), txtEditorialCap.getText(),
-				txtIssnCap.getText(), Integer.parseInt(txtVolumenCap.getText().trim()), editores);
+				txtIssnCap.getText(), Integer.parseInt(txtVolumenCap.getText().trim()),
+				Integer.parseInt(txtAnioCap.getText().trim()), editores);
 	}
 
 	private Ponencia crearPonencia(int id) throws ParseException {
@@ -488,6 +498,7 @@ public class VentanaResultados extends JFrame {
 			txtEditorialCap.setText(c.getEditorial());
 			txtIssnCap.setText(c.getIssn());
 			txtVolumenCap.setText(String.valueOf(c.getVolumen()));
+			txtAnioCap.setText(String.valueOf(c.getAnio()));
 			String editores = "";
 			for (int i = 0; i < c.getEditores().size(); i++) {
 				if (i > 0) {
@@ -545,7 +556,8 @@ public class VentanaResultados extends JFrame {
 			} else if (cbTipo.getSelectedIndex() == 1 && r instanceof CapituloLibro) {
 				CapituloLibro c = (CapituloLibro) r;
 				visibles.add(r);
-				modelo.addRow(new Object[] { c.getId(), c.getTitulo(), c.getNombreLibro(), c.calcularPuntos() });
+				modelo.addRow(new Object[] { c.getId(), c.getTitulo(), c.getNombreLibro() + ", " + c.getAnio(),
+						c.calcularPuntos() });
 			} else if (cbTipo.getSelectedIndex() == 2 && r instanceof Ponencia) {
 				Ponencia p = (Ponencia) r;
 				visibles.add(r);
