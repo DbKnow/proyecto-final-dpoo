@@ -2,15 +2,6 @@ package logica;
 
 import java.util.ArrayList;
 
-/**
- * Clase de control del sistema. Guarda todas las listas generales
- * y es la que usa la interfaz para obtener y guardar los datos.
- *
- * Se usa una sola instancia para toda la aplicacion (patron Singleton),
- * asi todas las ventanas trabajan con los mismos datos.
- *
- * NOTA: los metodos de los reportes (R1 a R6) todavia no estan hechos.
- */
 public class Vicedecanato {
 
 	private static Vicedecanato instancia;
@@ -20,11 +11,9 @@ public class Vicedecanato {
 	private ArrayList<CursoPosgrado> cursos;
 	private ArrayList<PlanMaestria> planes;
 
-	// No aparecen en el UML, pero la interfaz necesita guardarlos en algun lugar
 	private ArrayList<Estudiante> estudiantes;
 	private ArrayList<IPuntuable> resultados;
 
-	// Contador para generar los id automaticamente
 	private int ultimoId;
 
 
@@ -46,15 +35,11 @@ public class Vicedecanato {
 		return instancia;
 	}
 
-
-	// Devuelve un id nuevo cada vez que se llama (1, 2, 3, ...)
 	public int generarId() {
 		ultimoId++;
 		return ultimoId;
 	}
 
-
-	// ---------- getters de las listas ----------
 	public ArrayList<Departamento> getDepartamentos() {
 		return departamentos;
 	}
@@ -79,8 +64,6 @@ public class Vicedecanato {
 		return resultados;
 	}
 
-
-	// ---------- agregar ----------
 	public void agregarDepartamento(Departamento d) {
 		if (d == null) {
 			throw new IllegalArgumentException("El departamento no puede ser nulo.");
@@ -124,7 +107,6 @@ public class Vicedecanato {
 	}
 
 
-	// ---------- eliminar ----------
 	public void eliminarDepartamento(Departamento d) {
 		if (!d.getDocentes().isEmpty()) {
 			throw new IllegalArgumentException("No se puede eliminar un departamento que tiene docentes.");
@@ -137,7 +119,6 @@ public class Vicedecanato {
 	}
 
 	public void eliminarCurso(CursoPosgrado c) {
-		// Si el curso estaba en algun plan de maestria, se quita tambien de ahi
 		for (PlanMaestria p : planes) {
 			p.getCursos().remove(c);
 		}
@@ -156,10 +137,6 @@ public class Vicedecanato {
 		resultados.remove(r);
 	}
 
-
-	// ---------- busquedas que necesita la interfaz ----------
-
-	// Todos los docentes de todos los departamentos
 	public ArrayList<Docente> getDocentes() {
 		ArrayList<Docente> lista = new ArrayList<Docente>();
 		for (Departamento d : departamentos) {
@@ -168,7 +145,6 @@ public class Vicedecanato {
 		return lista;
 	}
 
-	// Solo los docentes con categoria cientifica Doctor (pueden ser responsables de un curso)
 	public ArrayList<Docente> getDoctores() {
 		ArrayList<Docente> lista = new ArrayList<Docente>();
 		for (Docente d : getDocentes()) {
@@ -179,7 +155,6 @@ public class Vicedecanato {
 		return lista;
 	}
 
-	// Docentes y estudiantes juntos
 	public ArrayList<Investigador> getInvestigadores() {
 		ArrayList<Investigador> lista = new ArrayList<Investigador>();
 		lista.addAll(getDocentes());
@@ -187,7 +162,6 @@ public class Vicedecanato {
 		return lista;
 	}
 
-	// Como Docente no guarda su departamento, se busca en que departamento esta
 	public Departamento buscarDepartamento(Docente docente) {
 		for (Departamento d : departamentos) {
 			if (d.getDocentes().contains(docente)) {
@@ -197,7 +171,6 @@ public class Vicedecanato {
 		return null;
 	}
 
-	// Devuelve los investigadores que tienen ese resultado en su lista (los autores)
 	public ArrayList<Investigador> buscarAutores(IPuntuable resultado) {
 		ArrayList<Investigador> lista = new ArrayList<Investigador>();
 		for (Investigador i : getInvestigadores()) {

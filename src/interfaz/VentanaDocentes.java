@@ -24,9 +24,6 @@ import logica.Departamento;
 import logica.Docente;
 import logica.Vicedecanato;
 
-/**
- * Ventana para agregar, modificar y eliminar docentes.
- */
 public class VentanaDocentes extends JFrame {
 
 	private JPanel contentPane;
@@ -38,7 +35,6 @@ public class VentanaDocentes extends JFrame {
 	private DefaultTableModel modelo;
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
-	// Docentes que se muestran en la tabla, en el mismo orden que las filas
 	private ArrayList<Docente> docentes = new ArrayList<Docente>();
 
 	public VentanaDocentes() {
@@ -72,7 +68,6 @@ public class VentanaDocentes extends JFrame {
 		lblCategoriaDocente.setBounds(10, 70, 130, 14);
 		contentPane.add(lblCategoriaDocente);
 
-		// El combo se llena directamente con los valores del enum
 		cbCategoriaDocente = new JComboBox<CategoriaDocente>(CategoriaDocente.values());
 		cbCategoriaDocente.setBounds(140, 67, 220, 20);
 		contentPane.add(cbCategoriaDocente);
@@ -81,7 +76,6 @@ public class VentanaDocentes extends JFrame {
 		lblCategoriaCientifica.setBounds(10, 98, 130, 14);
 		contentPane.add(lblCategoriaCientifica);
 
-		// La categoria cientifica puede no existir, por eso se agrega la opcion "Ninguna"
 		cbCategoriaCientifica = new JComboBox<String>(new String[] { "Ninguna", "MASTER", "DOCTOR" });
 		cbCategoriaCientifica.setBounds(140, 95, 220, 20);
 		contentPane.add(cbCategoriaCientifica);
@@ -122,7 +116,6 @@ public class VentanaDocentes extends JFrame {
 					d.setCategoriaDocente((CategoriaDocente) cbCategoriaDocente.getSelectedItem());
 					d.setCategoriaCientifica(leerCategoriaCientifica());
 
-					// Si se cambio el departamento, se saca del viejo y se pone en el nuevo
 					Departamento viejo = vicedecanato.buscarDepartamento(d);
 					Departamento nuevo = vicedecanato.getDepartamentos().get(cbDepartamento.getSelectedIndex());
 					if (viejo != nuevo) {
@@ -170,7 +163,6 @@ public class VentanaDocentes extends JFrame {
 			}
 		};
 		tabla = new JTable(modelo);
-		// Al hacer clic en una fila se cargan sus datos en los campos
 		tabla.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tabla.getSelectedRow();
@@ -199,14 +191,11 @@ public class VentanaDocentes extends JFrame {
 		btnVolver.setBounds(514, 427, 100, 23);
 		contentPane.add(btnVolver);
 
-		// Se llena el combo de departamentos
 		for (Departamento dep : vicedecanato.getDepartamentos()) {
 			cbDepartamento.addItem(dep.getNombre());
 		}
 		cargarTabla();
 	}
-
-	// Convierte lo que dice el combo en el enum (o null si es "Ninguna")
 	private CategoriaCientifica leerCategoriaCientifica() {
 		String texto = (String) cbCategoriaCientifica.getSelectedItem();
 		if (texto.equals("Ninguna")) {

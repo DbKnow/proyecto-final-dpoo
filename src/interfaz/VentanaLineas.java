@@ -82,10 +82,8 @@ public class VentanaLineas extends JFrame {
 					return;
 				}
 				try {
-					LineaInvestigacion l = new LineaInvestigacion();
-					l.setId(vicedecanato.generarId());
-					l.setNombre(txtNombre.getText());
-					l.setResponsable(docentes.get(cbResponsable.getSelectedIndex()));
+					LineaInvestigacion l = new LineaInvestigacion(vicedecanato.generarId(),txtNombre.getText()
+								,docentes.get(cbResponsable.getSelectedIndex()));
 					vicedecanato.agregarLinea(l);
 					cargarTablaLineas();
 					txtNombre.setText("");

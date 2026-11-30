@@ -19,7 +19,6 @@ public class Docente extends Investigador {
     }
 
 
-    // ---------- id ----------
     public int getId() {
         return id;
     }
@@ -29,7 +28,6 @@ public class Docente extends Investigador {
     }
 
 
-    // ---------- categoriaDocente ----------
     public CategoriaDocente getCategoriaDocente() {
         return categoriaDocente;
     }
@@ -42,7 +40,6 @@ public class Docente extends Investigador {
     }
 
 
-    // ---------- categoriaCientifica ----------
     public CategoriaCientifica getCategoriaCientifica() {
         return categoriaCientifica;
     }
@@ -52,7 +49,6 @@ public class Docente extends Investigador {
     }
     
     
-    //---------- inscripciones ----------
     public List<InscripcionCurso> getInscripciones() {
         return inscripciones;
     }

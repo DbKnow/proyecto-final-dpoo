@@ -17,30 +17,26 @@ import logica.PlanMaestria;
 import logica.Ponencia;
 import logica.Vicedecanato;
 
-/**
- * Carga unos pocos datos de ejemplo al abrir la aplicacion,
- * para poder probar las ventanas sin tener que introducir todo a mano.
- */
 public class DatosPrueba {
 
 	public static void cargar() {
 		Vicedecanato v = Vicedecanato.getInstancia();
 
-		// ---------- Departamentos ----------
+		
 		Departamento informatica = new Departamento(v.generarId(), "Ingenier\u00eda Inform\u00e1tica");
 		Departamento matematica = new Departamento(v.generarId(), "Matem\u00e1tica");
 		Departamento fisica = new Departamento(v.generarId(), "F\u00edsica");
 		v.agregarDepartamento(informatica);
 		v.agregarDepartamento(matematica);
 		v.agregarDepartamento(fisica);
-
-		// ---------- Docentes ----------
+                             
+		
 		Docente ana = new Docente(v.generarId(), "Ana Mar\u00eda P\u00e9rez D\u00edaz",
 				CategoriaDocente.PROFESOR_TITULAR, CategoriaCientifica.DOCTOR);
 		Docente carlos = new Docente(v.generarId(), "Carlos Hern\u00e1ndez Ruiz",
 				CategoriaDocente.PROFESOR_AUXILIAR, CategoriaCientifica.MASTER);
 		Docente lidia = new Docente(v.generarId(), "Lidia G\u00f3mez Vald\u00e9s",
-				CategoriaDocente.ASISTENTE, null); // sin categoria cientifica
+				CategoriaDocente.ASISTENTE, null); 
 		Docente roberto = new Docente(v.generarId(), "Roberto Fern\u00e1ndez Soto",
 				CategoriaDocente.PROFESOR_TITULAR, CategoriaCientifica.DOCTOR);
 		informatica.agregarDocente(ana);
@@ -48,8 +44,7 @@ public class DatosPrueba {
 		matematica.agregarDocente(lidia);
 		fisica.agregarDocente(roberto);
 
-		// ---------- Estudiantes ----------
-		// El constructor de Estudiante no recibe id, por eso se le pone despues
+		
 		Estudiante daniela = new Estudiante("Daniela R\u00edos Acosta");
 		daniela.setId(v.generarId());
 		Estudiante kevin = new Estudiante("Kevin Morales Pe\u00f1a");
@@ -57,22 +52,15 @@ public class DatosPrueba {
 		v.agregarEstudiante(daniela);
 		v.agregarEstudiante(kevin);
 
-		// ---------- Lineas de investigacion ----------
-		LineaInvestigacion ia = new LineaInvestigacion();
-		ia.setId(v.generarId());
-		ia.setNombre("Inteligencia artificial aplicada");
-		ia.setResponsable(ana);
+		
+		LineaInvestigacion ia = new LineaInvestigacion(v.generarId(),"Inteligencia artificial aplicada",ana);
 		ia.agregarParticipacion(carlos, "Redes neuronales para diagn\u00f3stico");
 		ia.agregarParticipacion(daniela, "Clasificaci\u00f3n de im\u00e1genes m\u00e9dicas");
 		v.agregarLinea(ia);
 
-		LineaInvestigacion modelacion = new LineaInvestigacion();
-		modelacion.setId(v.generarId());
-		modelacion.setNombre("Modelaci\u00f3n matem\u00e1tica");
-		modelacion.setResponsable(lidia);
+		LineaInvestigacion modelacion = new LineaInvestigacion(v.generarId(),"Modelaci\u00f3n matem\u00e1tica",lidia);
 		v.agregarLinea(modelacion);
 
-		// ---------- Resultados investigativos ----------
 		Articulo articulo = new Articulo();
 		articulo.setId(v.generarId());
 		articulo.setTitulo("Detecci\u00f3n temprana con redes convolucionales");
@@ -99,11 +87,11 @@ public class DatosPrueba {
 		ponencia.setId(v.generarId());
 		ponencia.setNombre("Aplicaciones de la IA en la agricultura");
 		ponencia.setLugar("La Habana");
-		ponencia.setFecha(new GregorianCalendar(2025, 2, 15).getTime()); // 15 de marzo de 2025
+		ponencia.setFecha(new GregorianCalendar(2025, 2, 15).getTime()); 
 		ponencia.setIsbn("978-0-306-40615-7");
 		v.agregarResultado(ponencia);
 
-		// ---------- Cursos de posgrado ----------
+		
 		CursoPosgrado metodologia = new CursoPosgrado(v.generarId(), "Metodolog\u00eda de la investigaci\u00f3n",
 				"Formar habilidades para el dise\u00f1o de proyectos de investigaci\u00f3n.", 4, 2025, ana);
 		CursoPosgrado estadistica = new CursoPosgrado(v.generarId(), "Estad\u00edstica aplicada",
@@ -118,7 +106,7 @@ public class DatosPrueba {
 		estadistica.inscribir(carlos);
 		estadistica.asignarNota(carlos, 4);
 
-		// ---------- Plan de maestria ----------
+		
 		PlanMaestria plan = new PlanMaestria(v.generarId());
 		plan.agregarCurso(metodologia);
 		plan.agregarCurso(estadistica);
