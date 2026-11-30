@@ -350,31 +350,39 @@ public class Vicedecanato {
 
 	// ================= Reportes =================
 
-	// R1: actividad investigativa y de posgrado de cada departamento en un anio
-	public ArrayList<ReporteDepartamento> reporteActividadDepartamentos(int anio) {
+	// R1: actividad investigativa y de posgrado de cada departamento en un anio.
+	// Devuelve una fila por departamento con este orden:
+	// { nombre, puntaje, cursos impartidos, cursos recibidos, creditos obtenidos }
+	public ArrayList<Object[]> reporteActividadDepartamentos(int anio) {
 		int anioActual = java.time.Year.now().getValue();
 		if (anio < 1900 || anio > anioActual) {
 			throw new IllegalArgumentException("El a\u00f1o debe estar entre 1900 y " + anioActual + ".");
 		}
-		ArrayList<ReporteDepartamento> lista = new ArrayList<ReporteDepartamento>();
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
 		for (Departamento d : departamentos) {
-			lista.add(new ReporteDepartamento(d, d.calcularPuntaje(anio), d.contarCursosImpartidos(anio, cursos),
-					d.contarCursosRecibidos(anio), d.calcularCreditosObtenidos(anio)));
+			filas.add(new Object[] { d.getNombre(), d.calcularPuntaje(anio), d.contarCursosImpartidos(anio, cursos),
+					d.contarCursosRecibidos(anio), d.calcularCreditosObtenidos(anio) });
 		}
-		return lista;
+		return filas;
 	}
 
-	// R2: docentes matriculados en un plan y si pueden defender la maestria
-	public ArrayList<ReporteDefensa> reporteHabilitadosDefensa(PlanMaestria plan) {
+	// R2: docentes matriculados en un plan y si pueden defender la maestria.
+	// Devuelve una fila por docente con este orden:
+	// { nombre, creditos obtenidos, creditos del plan, creditos faltantes, estado }
+	public ArrayList<Object[]> reporteHabilitadosDefensa(PlanMaestria plan) {
 		if (plan == null) {
 			throw new IllegalArgumentException("Debe seleccionar un plan de maestr\u00eda.");
 		}
-		ArrayList<ReporteDefensa> lista = new ArrayList<ReporteDefensa>();
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
 		for (Docente d : plan.getMatriculados()) {
-			lista.add(new ReporteDefensa(d, plan.calcularCreditosObtenidos(d), plan.calcularCreditosTotales(),
-					plan.calcularCreditosFaltantes(d), plan.puedeDefender(d)));
+			String estado = "No habilitado";
+			if (plan.puedeDefender(d)) {
+				estado = "Habilitado";
+			}
+			filas.add(new Object[] { d.getNombre(), plan.calcularCreditosObtenidos(d), plan.calcularCreditosTotales(),
+					plan.calcularCreditosFaltantes(d), estado });
 		}
-		return lista;
+		return filas;
 	}
 
 	// ================= Consultas =================

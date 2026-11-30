@@ -18,8 +18,6 @@ import javax.swing.table.DefaultTableModel;
 import logica.CursoPosgrado;
 import logica.LineaInvestigacion;
 import logica.PlanMaestria;
-import logica.ReporteDefensa;
-import logica.ReporteDepartamento;
 import logica.Vicedecanato;
 
 /**
@@ -152,9 +150,9 @@ public class VentanaReportes extends JFrame {
 	// R1: una fila por departamento con su actividad en el anio escrito
 	private void mostrarR1() {
 		int anio = Integer.parseInt(txtParametro.getText().trim());
-		for (ReporteDepartamento fila : vicedecanato.reporteActividadDepartamentos(anio)) {
-			modelo.addRow(new Object[] { fila.getDepartamento().getNombre(), fila.getPuntaje(),
-					fila.getCursosImpartidos(), fila.getCursosRecibidos(), fila.getCreditosObtenidos() });
+		// cada fila ya viene en el orden de las columnas de la tabla
+		for (Object[] fila : vicedecanato.reporteActividadDepartamentos(anio)) {
+			modelo.addRow(fila);
 		}
 		if (modelo.getRowCount() == 0) {
 			JOptionPane.showMessageDialog(null, "No hay departamentos registrados.");
@@ -168,13 +166,8 @@ public class VentanaReportes extends JFrame {
 			return;
 		}
 		PlanMaestria plan = vicedecanato.getPlanes().get(cbParametro.getSelectedIndex());
-		for (ReporteDefensa fila : vicedecanato.reporteHabilitadosDefensa(plan)) {
-			String estado = "No habilitado";
-			if (fila.isHabilitado()) {
-				estado = "Habilitado";
-			}
-			modelo.addRow(new Object[] { fila.getDocente().getNombre(), fila.getCreditosObtenidos(),
-					fila.getCreditosExigidos(), fila.getCreditosFaltantes(), estado });
+		for (Object[] fila : vicedecanato.reporteHabilitadosDefensa(plan)) {
+			modelo.addRow(fila);
 		}
 		if (modelo.getRowCount() == 0) {
 			JOptionPane.showMessageDialog(null, "El plan no tiene docentes matriculados.");
