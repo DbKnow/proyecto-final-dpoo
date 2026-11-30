@@ -27,6 +27,7 @@ public class Articulo implements IPuntuable{
 	}
 	
 	
+	public Articulo(){}
 	// ---------- id ----------
 		public int getId() {
 			return id;

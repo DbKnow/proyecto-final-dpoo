@@ -20,13 +20,6 @@ import logica.LineaInvestigacion;
 import logica.PlanMaestria;
 import logica.Vicedecanato;
 
-/**
- * Ventana de los reportes R1 a R6.
- * Segun el reporte elegido cambia el dato que se pide y las columnas de la tabla.
- *
- * NOTA: los reportes todavia no estan implementados en la logica,
- * por eso el boton Mostrar solo muestra un aviso.
- */
 public class VentanaReportes extends JFrame {
 
 	private JPanel contentPane;
@@ -40,7 +33,6 @@ public class VentanaReportes extends JFrame {
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
 
-	// Columnas de la tabla para cada reporte (mismo orden que el combo)
 	private String[][] columnas = {
 			{ "Departamento", "Puntaje", "Cursos impartidos", "Cursos recibidos", "Cr\u00e9ditos obtenidos" },
 			{ "Docente", "Cr\u00e9ditos obtenidos", "Cr\u00e9ditos del plan", "Faltantes", "Estado" },
@@ -79,7 +71,6 @@ public class VentanaReportes extends JFrame {
 		cbReporte.setBounds(80, 11, 320, 20);
 		contentPane.add(cbReporte);
 
-		// Dato que pide el reporte: segun el caso se usa el campo de texto o el combo
 		lblParametro = new JLabel("A\u00f1o:");
 		lblParametro.setBounds(10, 45, 70, 14);
 		contentPane.add(lblParametro);
@@ -92,7 +83,6 @@ public class VentanaReportes extends JFrame {
 		cbParametro.setBounds(80, 42, 320, 20);
 		contentPane.add(cbParametro);
 
-		// Solo para R6, que pide un rango de anos
 		lblHasta = new JLabel("Hasta:");
 		lblHasta.setBounds(180, 45, 50, 14);
 		contentPane.add(lblHasta);
@@ -104,8 +94,6 @@ public class VentanaReportes extends JFrame {
 		JButton btnMostrar = new JButton("Mostrar");
 		btnMostrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// Pendiente: cuando Vicedecanato tenga los metodos de los reportes,
-				// aqui se llama al metodo y se llena la tabla con el resultado
 				JOptionPane.showMessageDialog(null, "Funcionalidad no implementada todav\u00eda.");
 			}
 		});
@@ -135,11 +123,9 @@ public class VentanaReportes extends JFrame {
 		cambiarReporte();
 	}
 
-	// Ajusta los campos y las columnas segun el reporte elegido
 	private void cambiarReporte() {
 		int r = cbReporte.getSelectedIndex();
 
-		// Primero se ocultan todos y luego se muestran los que hacen falta
 		lblParametro.setVisible(false);
 		txtParametro.setVisible(false);
 		cbParametro.setVisible(false);
