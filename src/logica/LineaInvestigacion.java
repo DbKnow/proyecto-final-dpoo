@@ -13,7 +13,6 @@ public class LineaInvestigacion {
 	    setId(id);
 	    setNombre(nombre);
 	    setResponsable(responsable);
-	    this.participaciones = new ArrayList<Participacion>();
 	}
 	
 	
@@ -36,7 +35,7 @@ public class LineaInvestigacion {
 	 
 		public void setNombre(String nombre) {
 			if (nombre == null || nombre.trim().isEmpty()) {
-				throw new IllegalArgumentException("El nombre no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El nombre no puede ser nulo ni vac\u00edo.");
 			}
 			if (nombre.trim().length() > 100) {
 				throw new IllegalArgumentException("El nombre no puede superar los 100 caracteres.");
@@ -79,12 +78,12 @@ public class LineaInvestigacion {
 		    }
 
 		    if (tema == null || tema.trim().isEmpty()) {
-		        throw new IllegalArgumentException("El tema no puede ser nulo ni vacío.");
+		        throw new IllegalArgumentException("El tema no puede ser nulo ni vac\u00edo.");
 		    }
 
 		    for (Participacion participacion : participaciones) {
 		        if (participacion.getInvestigador().getId() == i.getId()) {
-		            throw new IllegalArgumentException("El investigador ya participa en esta línea.");
+		            throw new IllegalArgumentException("El investigador ya participa en esta l\u00ednea.");
 		        }
 		    }
 
@@ -105,14 +104,42 @@ public class LineaInvestigacion {
 		    for (Participacion participacion : participaciones) {
 		        if (participacion.getInvestigador().getId() == i.getId()) {
 		            participacionEliminar = participacion;
+		            break;
 		        }
 		    }
 
 		    if (participacionEliminar == null) {
-		        throw new IllegalArgumentException("El investigador no participa en esta línea.");
+		        throw new IllegalArgumentException("El investigador no participa en esta l\u00ednea.");
 		    }
 
 		    participaciones.remove(participacionEliminar);
+		}
+		
+		
+		public void modificarTema(Investigador i, String tema) {
+		    Participacion p = buscarParticipacion(i);
+		    if (p == null) {
+		        throw new IllegalArgumentException("El investigador no participa en esta l\u00ednea.");
+		    }
+		    p.setTema(tema);
+		}
+		
+		
+		public Participacion buscarParticipacion(Investigador i) {
+		    if (i == null) {
+		        return null;
+		    }
+		    for (Participacion participacion : participaciones) {
+		        if (participacion.getInvestigador().getId() == i.getId()) {
+		            return participacion;
+		        }
+		    }
+		    return null;
+		}
+		
+		
+		public boolean participa(Investigador i) {
+		    return buscarParticipacion(i) != null;
 		}
 	
 	

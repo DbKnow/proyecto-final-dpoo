@@ -1,6 +1,5 @@
 package logica;
 
-import java.util.Date;
 import java.time.Year;
 
 public class Articulo implements IPuntuable{
@@ -15,6 +14,17 @@ public class Articulo implements IPuntuable{
 	private int paginas;
 	private GrupoImpacto grupoImpacto;
 	
+	
+	public Articulo(int id, String titulo, int volumen, int numero, int paginas, int anioPublicacion,
+			GrupoImpacto grupoImpacto) {
+		setId(id);
+		setTitulo(titulo);
+		setVolumen(volumen);
+		setNumero(numero);
+		setPaginas(paginas);
+		setAnioPublicacion(anioPublicacion);
+		setGrupoImpacto(grupoImpacto);
+	}
 	
 	
 	// ---------- id ----------
@@ -36,10 +46,10 @@ public class Articulo implements IPuntuable{
 	 
 		public void setTitulo(String titulo) {
 			if (titulo == null || titulo.trim().isEmpty()) {
-				throw new IllegalArgumentException("El título no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El t\u00edtulo no puede ser nulo ni vac\u00edo.");
 			}
 			if (titulo.trim().length() > 150) {
-				throw new IllegalArgumentException("El título no puede superar los 150 caracteres.");
+				throw new IllegalArgumentException("El t\u00edtulo no puede superar los 150 caracteres.");
 			}
 			this.titulo = titulo.trim();
 		}
@@ -51,7 +61,7 @@ public class Articulo implements IPuntuable{
 	 
 		public void setNumero(int numero) {
 			if (numero <= 0) {
-				throw new IllegalArgumentException("El número debe ser un entero positivo.");
+				throw new IllegalArgumentException("El n\u00famero debe ser un entero positivo.");
 			}
 			this.numero = numero;
 		}
@@ -77,7 +87,7 @@ public class Articulo implements IPuntuable{
 			int anioActual = Year.now().getValue();
 			if (anioPublicacion < ANIO_MINIMO || anioPublicacion > anioActual) {
 				throw new IllegalArgumentException(
-						"El año de publicación debe estar entre " + ANIO_MINIMO + " y " + anioActual + ".");
+						"El a\u00f1o de publicaci\u00f3n debe estar entre " + ANIO_MINIMO + " y " + anioActual + ".");
 			}
 			this.anioPublicacion = anioPublicacion;
 		}
@@ -89,7 +99,7 @@ public class Articulo implements IPuntuable{
 	 
 		public void setPaginas(int paginas) {
 			if (paginas <= 0) {
-				throw new IllegalArgumentException("El número de páginas debe ser un entero positivo.");
+				throw new IllegalArgumentException("El n\u00famero de p\u00e1ginas debe ser un entero positivo.");
 			}
 			this.paginas = paginas;
 		}
@@ -107,10 +117,11 @@ public class Articulo implements IPuntuable{
 		}
 	
 	
-	//hacer set y get, y implementar interfaz 
-	
 	@Override
 	public int calcularPuntos() {
+		if (grupoImpacto == null) {
+			return 0;
+		}
 		switch (grupoImpacto) {
         case GRUPO1: return 8;
         case GRUPO2: return 6;

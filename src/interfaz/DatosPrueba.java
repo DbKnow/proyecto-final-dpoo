@@ -39,16 +39,14 @@ public class DatosPrueba {
 				CategoriaDocente.ASISTENTE, null); 
 		Docente roberto = new Docente(v.generarId(), "Roberto Fern\u00e1ndez Soto",
 				CategoriaDocente.PROFESOR_TITULAR, CategoriaCientifica.DOCTOR);
-		informatica.agregarDocente(ana);
-		informatica.agregarDocente(carlos);
-		matematica.agregarDocente(lidia);
-		fisica.agregarDocente(roberto);
+		v.agregarDocente(ana, informatica);
+		v.agregarDocente(carlos, informatica);
+		v.agregarDocente(lidia, matematica);
+		v.agregarDocente(roberto, fisica);
 
 		
-		Estudiante daniela = new Estudiante("Daniela R\u00edos Acosta");
-		daniela.setId(v.generarId());
-		Estudiante kevin = new Estudiante("Kevin Morales Pe\u00f1a");
-		kevin.setId(v.generarId());
+		Estudiante daniela = new Estudiante(v.generarId(), "Daniela R\u00edos Acosta");
+		Estudiante kevin = new Estudiante(v.generarId(), "Kevin Morales Pe\u00f1a");
 		v.agregarEstudiante(daniela);
 		v.agregarEstudiante(kevin);
 
@@ -61,35 +59,23 @@ public class DatosPrueba {
 		LineaInvestigacion modelacion = new LineaInvestigacion(v.generarId(),"Modelaci\u00f3n matem\u00e1tica",lidia);
 		v.agregarLinea(modelacion);
 
-		Articulo articulo = new Articulo();
-		articulo.setId(v.generarId());
-		articulo.setTitulo("Detecci\u00f3n temprana con redes convolucionales");
-		articulo.setVolumen(19);
-		articulo.setNumero(2);
-		articulo.setPaginas(14);
-		articulo.setAnioPublicacion(2025);
-		articulo.setGrupoImpacto(GrupoImpacto.GRUPO2);
+		Articulo articulo = new Articulo(v.generarId(), "Detecci\u00f3n temprana con redes convolucionales",
+				19, 2, 14, 2025, GrupoImpacto.GRUPO2);
 		v.agregarResultado(articulo);
+		ana.agregarResultado(articulo);
+		carlos.agregarResultado(articulo);
 
-		CapituloLibro capitulo = new CapituloLibro();
-		capitulo.setId(v.generarId());
-		capitulo.setTitulo("M\u00e9todos num\u00e9ricos en la ingenier\u00eda");
-		capitulo.setNombreLibro("Avances en matem\u00e1tica aplicada");
-		capitulo.setEditorial("Editorial Universitaria");
-		capitulo.setIssn("0317-8471");
-		capitulo.setVolumen(3);
 		ArrayList<String> editores = new ArrayList<String>();
 		editores.add("Pedro \u00c1lvarez");
-		capitulo.setEditores(editores);
+		CapituloLibro capitulo = new CapituloLibro(v.generarId(), "M\u00e9todos num\u00e9ricos en la ingenier\u00eda",
+				"Avances en matem\u00e1tica aplicada", "Editorial Universitaria", "0317-8471", 3, editores);
 		v.agregarResultado(capitulo);
+		lidia.agregarResultado(capitulo);
 
-		Ponencia ponencia = new Ponencia();
-		ponencia.setId(v.generarId());
-		ponencia.setNombre("Aplicaciones de la IA en la agricultura");
-		ponencia.setLugar("La Habana");
-		ponencia.setFecha(new GregorianCalendar(2025, 2, 15).getTime()); 
-		ponencia.setIsbn("978-0-306-40615-7");
+		Ponencia ponencia = new Ponencia(v.generarId(), "Aplicaciones de la IA en la agricultura", "La Habana",
+				new GregorianCalendar(2025, 2, 15).getTime(), "978-0-306-40615-7");
 		v.agregarResultado(ponencia);
+		daniela.agregarResultado(ponencia);
 
 		
 		CursoPosgrado metodologia = new CursoPosgrado(v.generarId(), "Metodolog\u00eda de la investigaci\u00f3n",

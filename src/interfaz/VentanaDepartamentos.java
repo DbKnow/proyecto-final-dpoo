@@ -78,7 +78,7 @@ public class VentanaDepartamentos extends JFrame {
 				try {
 					// La fila de la tabla coincide con la posicion en la lista
 					Departamento d = vicedecanato.getDepartamentos().get(fila);
-					d.setNombre(txtNombre.getText());
+					vicedecanato.modificarDepartamento(d, txtNombre.getText());
 					cargarTabla();
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

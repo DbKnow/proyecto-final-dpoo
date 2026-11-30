@@ -115,6 +115,8 @@ public class VentanaCursos extends JFrame {
 							doctores.get(cbResponsable.getSelectedIndex()));
 					vicedecanato.agregarCurso(c);
 					cargarTablaCursos();
+					modeloInscripciones.setRowCount(0);
+					limpiar();
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "Los cr\u00e9ditos y el a\u00f1o deben ser n\u00fameros enteros.", "Error",
 							JOptionPane.ERROR_MESSAGE);
@@ -134,14 +136,18 @@ public class VentanaCursos extends JFrame {
 					JOptionPane.showMessageDialog(null, "Seleccione un curso de la tabla.");
 					return;
 				}
+				if (cbResponsable.getSelectedIndex() == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un responsable.");
+					return;
+				}
 				try {
 					CursoPosgrado c = vicedecanato.getCursos().get(fila);
-					c.setTema(txtTema.getText());
-					c.setObjetivos(txtObjetivos.getText());
-					c.setCreditos(Integer.parseInt(txtCreditos.getText().trim()));
-					c.setAnio(Integer.parseInt(txtAnio.getText().trim()));
-					c.setResponsable(doctores.get(cbResponsable.getSelectedIndex()));
+					// la logica valida todos los datos antes de cambiar el curso
+					vicedecanato.modificarCurso(c, txtTema.getText(), txtObjetivos.getText(),
+							Integer.parseInt(txtCreditos.getText().trim()), Integer.parseInt(txtAnio.getText().trim()),
+							doctores.get(cbResponsable.getSelectedIndex()));
 					cargarTablaCursos();
+					tablaCursos.setRowSelectionInterval(fila, fila);
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "Los cr\u00e9ditos y el a\u00f1o deben ser n\u00fameros enteros.", "Error",
 							JOptionPane.ERROR_MESSAGE);
@@ -164,9 +170,11 @@ public class VentanaCursos extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el curso?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
+					// la logica tambien lo quita de los planes y borra sus inscripciones
 					vicedecanato.eliminarCurso(vicedecanato.getCursos().get(fila));
 					cargarTablaCursos();
 					modeloInscripciones.setRowCount(0);
+					limpiar();
 				}
 			}
 		});
@@ -267,8 +275,23 @@ public class VentanaCursos extends JFrame {
 		JButton btnDarBaja = new JButton("Dar de baja");
 		btnDarBaja.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// Pendiente: falta el metodo en la logica
-				JOptionPane.showMessageDialog(null, "Funcionalidad no implementada todav\u00eda.");
+				CursoPosgrado c = cursoSeleccionado();
+				if (c == null || cbDocente.getSelectedIndex() == -1) {
+					return;
+				}
+				Docente d = docentes.get(cbDocente.getSelectedIndex());
+				int respuesta = JOptionPane.showConfirmDialog(null,
+						"\u00bfDesea dar de baja a " + d.getNombre() + " del curso?", "Confirmar",
+						JOptionPane.YES_NO_OPTION);
+				if (respuesta == JOptionPane.YES_OPTION) {
+					try {
+						c.darDeBaja(d);
+						cargarTablaInscripciones();
+						txtNota.setText("");
+					} catch (IllegalArgumentException ex) {
+						JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+					}
+				}
 			}
 		});
 		btnDarBaja.setBounds(242, 294, 110, 23);
@@ -328,6 +351,13 @@ public class VentanaCursos extends JFrame {
 			return null;
 		}
 		return vicedecanato.getCursos().get(fila);
+	}
+
+	private void limpiar() {
+		txtTema.setText("");
+		txtObjetivos.setText("");
+		txtCreditos.setText("");
+		txtAnio.setText("");
 	}
 
 	private void cargarTablaCursos() {

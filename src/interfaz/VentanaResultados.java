@@ -119,12 +119,38 @@ public class VentanaResultados extends JFrame {
 		JButton btnAgregarAutor = new JButton("Agregar autor");
 		btnAgregarAutor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// Pendiente: Investigador.AgregarResultados() todavia no recibe el resultado
-				JOptionPane.showMessageDialog(null, "Funcionalidad no implementada todav\u00eda.");
+				IPuntuable r = resultadoSeleccionado();
+				if (r == null || cbAutor.getSelectedIndex() == -1) {
+					return;
+				}
+				try {
+					investigadores.get(cbAutor.getSelectedIndex()).agregarResultado(r);
+					mostrarAutores(r);
+				} catch (IllegalArgumentException ex) {
+					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
 			}
 		});
 		btnAgregarAutor.setBounds(296, 161, 130, 23);
 		contentPane.add(btnAgregarAutor);
+
+		JButton btnQuitarAutor = new JButton("Quitar autor");
+		btnQuitarAutor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				IPuntuable r = resultadoSeleccionado();
+				if (r == null || cbAutor.getSelectedIndex() == -1) {
+					return;
+				}
+				try {
+					investigadores.get(cbAutor.getSelectedIndex()).eliminarResultado(r);
+					mostrarAutores(r);
+				} catch (IllegalArgumentException ex) {
+					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnQuitarAutor.setBounds(432, 161, 130, 23);
+		contentPane.add(btnQuitarAutor);
 
 		lblAutores = new JLabel("Autores: -");
 		lblAutores.setBounds(10, 190, 644, 14);
@@ -137,20 +163,11 @@ public class VentanaResultados extends JFrame {
 				try {
 					IPuntuable r;
 					if (cbTipo.getSelectedIndex() == 0) {
-						Articulo a = new Articulo();
-						a.setId(vicedecanato.generarId());
-						llenarArticulo(a);
-						r = a;
+						r = crearArticulo(vicedecanato.generarId());
 					} else if (cbTipo.getSelectedIndex() == 1) {
-						CapituloLibro c = new CapituloLibro();
-						c.setId(vicedecanato.generarId());
-						llenarCapitulo(c);
-						r = c;
+						r = crearCapitulo(vicedecanato.generarId());
 					} else {
-						Ponencia p = new Ponencia();
-						p.setId(vicedecanato.generarId());
-						llenarPonencia(p);
-						r = p;
+						r = crearPonencia(vicedecanato.generarId());
 					}
 					vicedecanato.agregarResultado(r);
 					cargarTabla();
@@ -179,15 +196,38 @@ public class VentanaResultados extends JFrame {
 				}
 				try {
 					IPuntuable r = visibles.get(fila);
+					// Primero se crea un objeto nuevo con los campos (asi se validan todos)
+					// y solo si no hay errores se copian los datos al resultado de verdad.
 					// Se usa instanceof para saber de que tipo es el resultado
 					if (r instanceof Articulo) {
-						llenarArticulo((Articulo) r);
+						Articulo a = (Articulo) r;
+						Articulo nuevo = crearArticulo(a.getId());
+						a.setTitulo(nuevo.getTitulo());
+						a.setVolumen(nuevo.getVolumen());
+						a.setNumero(nuevo.getNumero());
+						a.setPaginas(nuevo.getPaginas());
+						a.setAnioPublicacion(nuevo.getAnioPublicacion());
+						a.setGrupoImpacto(nuevo.getGrupoImpacto());
 					} else if (r instanceof CapituloLibro) {
-						llenarCapitulo((CapituloLibro) r);
+						CapituloLibro c = (CapituloLibro) r;
+						CapituloLibro nuevo = crearCapitulo(c.getId());
+						c.setTitulo(nuevo.getTitulo());
+						c.setNombreLibro(nuevo.getNombreLibro());
+						c.setEditorial(nuevo.getEditorial());
+						c.setIssn(nuevo.getIssn());
+						c.setVolumen(nuevo.getVolumen());
+						c.setEditores(nuevo.getEditores());
 					} else {
-						llenarPonencia((Ponencia) r);
+						Ponencia p = (Ponencia) r;
+						Ponencia nuevo = crearPonencia(p.getId());
+						p.setNombre(nuevo.getNombre());
+						p.setLugar(nuevo.getLugar());
+						p.setFecha(nuevo.getFecha());
+						p.setIsbn(nuevo.getIsbn());
 					}
 					cargarTabla();
+					tabla.setRowSelectionInterval(fila, fila);
+					mostrarAutores(r);
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "Revise los campos num\u00e9ricos.", "Error",
 							JOptionPane.ERROR_MESSAGE);
@@ -213,6 +253,7 @@ public class VentanaResultados extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el resultado?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
+					// la logica tambien lo quita de la lista de cada autor
 					vicedecanato.eliminarResultado(visibles.get(fila));
 					cargarTabla();
 				}
@@ -401,23 +442,16 @@ public class VentanaResultados extends JFrame {
 		panelPonencia.setVisible(cbTipo.getSelectedIndex() == 2);
 	}
 
-	// ---------- pasar los datos de los campos al objeto ----------
+	// ---------- crear un objeto con los datos de los campos ----------
+	// Los constructores de la logica validan cada dato y lanzan IllegalArgumentException
 
-	private void llenarArticulo(Articulo a) {
-		a.setTitulo(txtTituloArt.getText());
-		a.setVolumen(Integer.parseInt(txtVolumenArt.getText().trim()));
-		a.setNumero(Integer.parseInt(txtNumeroArt.getText().trim()));
-		a.setPaginas(Integer.parseInt(txtPaginasArt.getText().trim()));
-		a.setAnioPublicacion(Integer.parseInt(txtAnioArt.getText().trim()));
-		a.setGrupoImpacto((GrupoImpacto) cbGrupo.getSelectedItem());
+	private Articulo crearArticulo(int id) {
+		return new Articulo(id, txtTituloArt.getText(), Integer.parseInt(txtVolumenArt.getText().trim()),
+				Integer.parseInt(txtNumeroArt.getText().trim()), Integer.parseInt(txtPaginasArt.getText().trim()),
+				Integer.parseInt(txtAnioArt.getText().trim()), (GrupoImpacto) cbGrupo.getSelectedItem());
 	}
 
-	private void llenarCapitulo(CapituloLibro c) {
-		c.setTitulo(txtTituloCap.getText());
-		c.setNombreLibro(txtLibroCap.getText());
-		c.setEditorial(txtEditorialCap.getText());
-		c.setIssn(txtIssnCap.getText());
-		c.setVolumen(Integer.parseInt(txtVolumenCap.getText().trim()));
+	private CapituloLibro crearCapitulo(int id) {
 		// Los editores se escriben separados por coma y se convierten en una lista
 		ArrayList<String> editores = new ArrayList<String>();
 		String[] partes = txtEditoresCap.getText().split(",");
@@ -426,16 +460,14 @@ public class VentanaResultados extends JFrame {
 				editores.add(parte.trim());
 			}
 		}
-		c.setEditores(editores);
+		return new CapituloLibro(id, txtTituloCap.getText(), txtLibroCap.getText(), txtEditorialCap.getText(),
+				txtIssnCap.getText(), Integer.parseInt(txtVolumenCap.getText().trim()), editores);
 	}
 
-	private void llenarPonencia(Ponencia p) throws ParseException {
-		p.setNombre(txtNombrePon.getText());
-		p.setLugar(txtLugarPon.getText());
+	private Ponencia crearPonencia(int id) throws ParseException {
 		formatoFecha.setLenient(false); // no acepta fechas como 31/02/2025
 		Date fecha = formatoFecha.parse(txtFechaPon.getText().trim());
-		p.setFecha(fecha);
-		p.setIsbn(txtIsbnPon.getText());
+		return new Ponencia(id, txtNombrePon.getText(), txtLugarPon.getText(), fecha, txtIsbnPon.getText());
 	}
 
 	// ---------- pasar los datos del objeto a los campos ----------
@@ -472,7 +504,11 @@ public class VentanaResultados extends JFrame {
 			txtIsbnPon.setText(p.getIsbn());
 		}
 
-		// Los autores son los investigadores que tienen este resultado en su lista
+		mostrarAutores(r);
+	}
+
+	// Los autores son los investigadores que tienen este resultado en su lista
+	private void mostrarAutores(IPuntuable r) {
 		String autores = "";
 		for (Investigador i : vicedecanato.buscarAutores(r)) {
 			if (!autores.isEmpty()) {
@@ -484,6 +520,16 @@ public class VentanaResultados extends JFrame {
 			autores = "-";
 		}
 		lblAutores.setText("Autores: " + autores);
+	}
+
+	// Devuelve el resultado marcado en la tabla, o avisa si no hay ninguno
+	private IPuntuable resultadoSeleccionado() {
+		int fila = tabla.getSelectedRow();
+		if (fila == -1) {
+			JOptionPane.showMessageDialog(null, "Seleccione un resultado de la tabla.");
+			return null;
+		}
+		return visibles.get(fila);
 	}
 
 	// Llena la tabla solo con los resultados del tipo elegido

@@ -54,9 +54,7 @@ public class VentanaEstudiantes extends JFrame {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					Estudiante est = new Estudiante(txtNombre.getText());
-					// El constructor de Estudiante no recibe el id, se asigna con el set
-					est.setId(vicedecanato.generarId());
+					Estudiante est = new Estudiante(vicedecanato.generarId(), txtNombre.getText());
 					vicedecanato.agregarEstudiante(est);
 					cargarTabla();
 					txtNombre.setText("");
@@ -98,6 +96,7 @@ public class VentanaEstudiantes extends JFrame {
 				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea eliminar el estudiante?",
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
+					// la logica tambien lo quita de las lineas donde participa
 					vicedecanato.eliminarEstudiante(vicedecanato.getEstudiantes().get(fila));
 					cargarTabla();
 					txtNombre.setText("");

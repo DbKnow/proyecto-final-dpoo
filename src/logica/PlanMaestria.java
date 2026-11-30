@@ -69,11 +69,21 @@ public class PlanMaestria {
 
         for (CursoPosgrado c : cursos) {
             if (c.getId() == curso.getId()) {
-                throw new IllegalArgumentException("El curso ya está incluido en el plan.");
+                throw new IllegalArgumentException("El curso ya est\u00e1 incluido en el plan.");
             }
         }
 
         cursos.add(curso);
+    }
+
+
+    public void eliminarCurso(CursoPosgrado curso) {
+        if (curso == null) {
+            throw new IllegalArgumentException("El curso no puede ser nulo.");
+        }
+        if (!cursos.remove(curso)) {
+            throw new IllegalArgumentException("El curso no pertenece a este plan.");
+        }
     }
 
 
@@ -84,11 +94,26 @@ public class PlanMaestria {
 
         for (Docente d : matriculados) {
             if (d.getId() == docente.getId()) {
-                throw new IllegalArgumentException("El docente ya está matriculado.");
+                throw new IllegalArgumentException("El docente ya est\u00e1 matriculado.");
             }
         }
 
         matriculados.add(docente);
+    }
+
+
+    public void desmatricular(Docente docente) {
+        if (docente == null) {
+            throw new IllegalArgumentException("El docente no puede ser nulo.");
+        }
+        if (!matriculados.remove(docente)) {
+            throw new IllegalArgumentException("El docente no est\u00e1 matriculado en este plan.");
+        }
+    }
+
+
+    public boolean estaMatriculado(Docente docente) {
+        return docente != null && matriculados.contains(docente);
     }
 
 
@@ -128,6 +153,7 @@ public class PlanMaestria {
             }
         }
 
-        return estaMatriculado && creditosObtenidos >= calcularCreditosTotales();
+        // un plan sin cursos no permite defender a nadie
+        return estaMatriculado && !cursos.isEmpty() && creditosObtenidos >= calcularCreditosTotales();
     }
 }
