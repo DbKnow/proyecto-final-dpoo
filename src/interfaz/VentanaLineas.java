@@ -86,6 +86,7 @@ public class VentanaLineas extends JFrame {
 								,docentes.get(cbResponsable.getSelectedIndex()));
 					vicedecanato.agregarLinea(l);
 					cargarTablaLineas();
+					modeloIntegrantes.setRowCount(0);
 					txtNombre.setText("");
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -103,11 +104,15 @@ public class VentanaLineas extends JFrame {
 					JOptionPane.showMessageDialog(null, "Seleccione una l\u00ednea de la tabla.");
 					return;
 				}
+				if (cbResponsable.getSelectedIndex() == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un responsable.");
+					return;
+				}
 				try {
 					LineaInvestigacion l = vicedecanato.getLineas().get(fila);
-					l.setNombre(txtNombre.getText());
-					l.setResponsable(docentes.get(cbResponsable.getSelectedIndex()));
+					vicedecanato.modificarLinea(l, txtNombre.getText(), docentes.get(cbResponsable.getSelectedIndex()));
 					cargarTablaLineas();
+					tablaLineas.setRowSelectionInterval(fila, fila);
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}
@@ -212,12 +217,56 @@ public class VentanaLineas extends JFrame {
 		JButton btnQuitarIntegrante = new JButton("Quitar integrante");
 		btnQuitarIntegrante.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// Pendiente: falta el metodo en la logica
-				JOptionPane.showMessageDialog(null, "Funcionalidad no implementada todav\u00eda.");
+				LineaInvestigacion l = lineaSeleccionada();
+				if (l == null) {
+					return;
+				}
+				int filaIntegrante = tablaIntegrantes.getSelectedRow();
+				if (filaIntegrante == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un integrante de la tabla de abajo.");
+					return;
+				}
+				int respuesta = JOptionPane.showConfirmDialog(null, "\u00bfDesea quitar el integrante de la l\u00ednea?",
+						"Confirmar", JOptionPane.YES_NO_OPTION);
+				if (respuesta == JOptionPane.YES_OPTION) {
+					try {
+						Participacion p = l.getParticipaciones().get(filaIntegrante);
+						l.eliminarParticipacion(p.getInvestigador());
+						cargarTablaIntegrantes();
+						txtTema.setText("");
+					} catch (IllegalArgumentException ex) {
+						JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+					}
+				}
 			}
 		});
 		btnQuitarIntegrante.setBounds(166, 312, 150, 23);
 		contentPane.add(btnQuitarIntegrante);
+
+		JButton btnModificarTema = new JButton("Modificar tema");
+		btnModificarTema.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				LineaInvestigacion l = lineaSeleccionada();
+				if (l == null) {
+					return;
+				}
+				int filaIntegrante = tablaIntegrantes.getSelectedRow();
+				if (filaIntegrante == -1) {
+					JOptionPane.showMessageDialog(null, "Seleccione un integrante de la tabla de abajo.");
+					return;
+				}
+				try {
+					Participacion p = l.getParticipaciones().get(filaIntegrante);
+					l.modificarTema(p.getInvestigador(), txtTema.getText());
+					cargarTablaIntegrantes();
+					tablaIntegrantes.setRowSelectionInterval(filaIntegrante, filaIntegrante);
+				} catch (IllegalArgumentException ex) {
+					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnModificarTema.setBounds(322, 312, 150, 23);
+		contentPane.add(btnModificarTema);
 
 		JScrollPane scrollIntegrantes = new JScrollPane();
 		scrollIntegrantes.setBounds(10, 346, 604, 170);
@@ -229,6 +278,18 @@ public class VentanaLineas extends JFrame {
 			}
 		};
 		tablaIntegrantes = new JTable(modeloIntegrantes);
+		// Al hacer clic en un integrante se copian sus datos a los campos
+		tablaIntegrantes.addMouseListener(new MouseAdapter() {
+			public void mouseClicked(MouseEvent e) {
+				int filaIntegrante = tablaIntegrantes.getSelectedRow();
+				LineaInvestigacion l = lineaSeleccionada();
+				if (filaIntegrante != -1 && l != null) {
+					Participacion p = l.getParticipaciones().get(filaIntegrante);
+					cbInvestigador.setSelectedIndex(investigadores.indexOf(p.getInvestigador()));
+					txtTema.setText(p.getTema());
+				}
+			}
+		});
 		scrollIntegrantes.setViewportView(tablaIntegrantes);
 
 		JButton btnVolver = new JButton("Volver");
@@ -252,6 +313,16 @@ public class VentanaLineas extends JFrame {
 		cargarTablaLineas();
 	}
 
+	// Devuelve la linea marcada en la tabla, o avisa si no hay ninguna
+	private LineaInvestigacion lineaSeleccionada() {
+		int fila = tablaLineas.getSelectedRow();
+		if (fila == -1) {
+			JOptionPane.showMessageDialog(null, "Seleccione una l\u00ednea de la tabla.");
+			return null;
+		}
+		return vicedecanato.getLineas().get(fila);
+	}
+
 	private void cargarTablaLineas() {
 		modeloLineas.setRowCount(0);
 		for (LineaInvestigacion l : vicedecanato.getLineas()) {
@@ -259,7 +330,7 @@ public class VentanaLineas extends JFrame {
 		}
 	}
 
-	// Muestra los integrantes de la linea seleccionada en la tabla de arriba
+	// Muestra los integrantes de la linea seleccionada en la tabla de abajo
 	private void cargarTablaIntegrantes() {
 		modeloIntegrantes.setRowCount(0);
 		int fila = tablaLineas.getSelectedRow();

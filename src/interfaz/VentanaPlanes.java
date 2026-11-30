@@ -120,6 +120,24 @@ public class VentanaPlanes extends JFrame {
 		btnAgregarCurso.setBounds(300, 75, 130, 23);
 		contentPane.add(btnAgregarCurso);
 
+		JButton btnQuitarCurso = new JButton("Quitar curso");
+		btnQuitarCurso.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				PlanMaestria p = planSeleccionado();
+				if (p == null || cbCurso.getSelectedIndex() == -1) {
+					return;
+				}
+				try {
+					p.eliminarCurso(vicedecanato.getCursos().get(cbCurso.getSelectedIndex()));
+					cargarTablas();
+				} catch (IllegalArgumentException ex) {
+					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnQuitarCurso.setBounds(436, 75, 130, 23);
+		contentPane.add(btnQuitarCurso);
+
 		JLabel lblDocente = new JLabel("Docente:");
 		lblDocente.setBounds(10, 110, 60, 14);
 		contentPane.add(lblDocente);
@@ -145,6 +163,24 @@ public class VentanaPlanes extends JFrame {
 		});
 		btnMatricular.setBounds(300, 106, 130, 23);
 		contentPane.add(btnMatricular);
+
+		JButton btnDesmatricular = new JButton("Desmatricular");
+		btnDesmatricular.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				PlanMaestria p = planSeleccionado();
+				if (p == null || cbDocente.getSelectedIndex() == -1) {
+					return;
+				}
+				try {
+					p.desmatricular(docentes.get(cbDocente.getSelectedIndex()));
+					cargarTablas();
+				} catch (IllegalArgumentException ex) {
+					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnDesmatricular.setBounds(436, 106, 130, 23);
+		contentPane.add(btnDesmatricular);
 
 		// ---------- Tabla de cursos del plan ----------
 		JLabel lblCursosPlan = new JLabel("Cursos del plan");
