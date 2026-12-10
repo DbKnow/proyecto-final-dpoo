@@ -372,6 +372,7 @@ public class Vicedecanato {
 		return filas;
 	}
 
+	// R3: Ranking de investigadores por puntaje.
 	public ArrayList<Object[]> reporteRankingInvestigadores() {
 		ArrayList<Investigador> lista = getInvestigadores();
 		Collections.sort(lista, new Comparator<Investigador>() {
@@ -387,6 +388,7 @@ public class Vicedecanato {
 		return filas;
 	}
 
+	// R4: Rendimiento por curso de posgrado.
 	public Object[] reporteRendimientoCurso(CursoPosgrado curso) {
 		if (curso == null) {
 			throw new IllegalArgumentException("Debe seleccionar un curso.");
@@ -395,6 +397,7 @@ public class Vicedecanato {
 				curso.calcularCreditosOtorgados() };
 	}
 
+	// R5: Resumen de una línea de investigación.
 	public ArrayList<Object[]> reporteResumenLinea(LineaInvestigacion linea) {
 		if (linea == null) {
 			throw new IllegalArgumentException("Debe seleccionar una l\u00ednea de investigaci\u00f3n.");
@@ -431,6 +434,7 @@ public class Vicedecanato {
 		return total;
 	}
 
+	// R6: Estadística de producción por grupo de impacto y año.
 	public ArrayList<Object[]> reporteProduccionPorGrupo(int desde, int hasta) {
 		int anioActual = java.time.Year.now().getValue();
 		if (desde < 1900 || hasta > anioActual) {
@@ -457,7 +461,6 @@ public class Vicedecanato {
 		return filas;
 	}
 
-	// ================= Consultas =================
 
 	public ArrayList<Docente> getDocentes() {
 		ArrayList<Docente> lista = new ArrayList<Docente>();
