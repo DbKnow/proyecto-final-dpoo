@@ -77,6 +77,7 @@ public class VentanaEstudiantes extends JFrame {
 				try {
 					vicedecanato.getEstudiantes().get(fila).setNombre(txtNombre.getText());
 					cargarTabla();
+					tabla.setRowSelectionInterval(fila, fila);
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}

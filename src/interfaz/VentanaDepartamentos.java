@@ -80,6 +80,7 @@ public class VentanaDepartamentos extends JFrame {
 					Departamento d = vicedecanato.getDepartamentos().get(fila);
 					vicedecanato.modificarDepartamento(d, txtNombre.getText());
 					cargarTabla();
+					tabla.setRowSelectionInterval(fila, fila);
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}

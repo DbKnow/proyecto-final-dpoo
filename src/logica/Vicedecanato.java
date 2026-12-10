@@ -1,6 +1,8 @@
 package logica;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class Vicedecanato {
 
@@ -381,6 +383,91 @@ public class Vicedecanato {
 			}
 			filas.add(new Object[] { d.getNombre(), plan.calcularCreditosObtenidos(d), plan.calcularCreditosTotales(),
 					plan.calcularCreditosFaltantes(d), estado });
+		}
+		return filas;
+	}
+
+	public ArrayList<Object[]> reporteRankingInvestigadores() {
+		ArrayList<Investigador> lista = getInvestigadores();
+		Collections.sort(lista, new Comparator<Investigador>() {
+			public int compare(Investigador a, Investigador b) {
+				return b.calcularPuntaje() - a.calcularPuntaje();
+			}
+		});
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
+		for (Investigador i : lista) {
+			filas.add(new Object[] { i.getNombre(), i.contarArticulos(), i.contarCapitulos(), i.contarPonencias(),
+					i.calcularPuntaje() });
+		}
+		return filas;
+	}
+
+	public Object[] reporteRendimientoCurso(CursoPosgrado curso) {
+		if (curso == null) {
+			throw new IllegalArgumentException("Debe seleccionar un curso.");
+		}
+		return new Object[] { curso.getInscripciones().size(), curso.calcularPromedioNotas(), curso.contarAprobados(),
+				curso.calcularCreditosOtorgados() };
+	}
+
+	public ArrayList<Object[]> reporteResumenLinea(LineaInvestigacion linea) {
+		if (linea == null) {
+			throw new IllegalArgumentException("Debe seleccionar una l\u00ednea de investigaci\u00f3n.");
+		}
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
+		Docente r = linea.getResponsable();
+		filas.add(new Object[] { r.getNombre(), "Responsable", r.getResultados().size(), r.calcularPuntaje() });
+		for (Participacion p : linea.getParticipaciones()) {
+			Investigador i = p.getInvestigador();
+			filas.add(new Object[] { i.getNombre(), p.getTema(), i.getResultados().size(), i.calcularPuntaje() });
+		}
+		filas.add(new Object[] { "TOTAL DE LA L\u00cdNEA", "", linea.contarProduccion(), linea.calcularPuntajeLinea() });
+		return filas;
+	}
+
+	public int contarArticulos(int anio, GrupoImpacto grupo) {
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			if (r instanceof Articulo) {
+				Articulo a = (Articulo) r;
+				if (a.getAnioPublicacion() == anio && a.getGrupoImpacto() == grupo) {
+					total++;
+				}
+			}
+		}
+		return total;
+	}
+
+	public int contarArticulos(int anio) {
+		int total = 0;
+		for (GrupoImpacto g : GrupoImpacto.values()) {
+			total += contarArticulos(anio, g);
+		}
+		return total;
+	}
+
+	public ArrayList<Object[]> reporteProduccionPorGrupo(int desde, int hasta) {
+		int anioActual = java.time.Year.now().getValue();
+		if (desde < 1900 || hasta > anioActual) {
+			throw new IllegalArgumentException("Los a\u00f1os deben estar entre 1900 y " + anioActual + ".");
+		}
+		if (desde > hasta) {
+			throw new IllegalArgumentException("El a\u00f1o inicial no puede ser mayor que el final.");
+		}
+		int totalRango = 0;
+		for (int anio = desde; anio <= hasta; anio++) {
+			totalRango += contarArticulos(anio);
+		}
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
+		for (int anio = desde; anio <= hasta; anio++) {
+			double porciento = 0;
+			if (totalRango > 0) {
+				porciento = Math.round(contarArticulos(anio) * 10000.0 / totalRango) / 100.0;
+			}
+			filas.add(new Object[] { anio, contarArticulos(anio, GrupoImpacto.WOS),
+					contarArticulos(anio, GrupoImpacto.GRUPO1), contarArticulos(anio, GrupoImpacto.GRUPO2),
+					contarArticulos(anio, GrupoImpacto.GRUPO3), contarArticulos(anio, GrupoImpacto.GRUPO4),
+					porciento + " %" });
 		}
 		return filas;
 	}

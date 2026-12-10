@@ -23,8 +23,6 @@ import logica.Vicedecanato;
 /**
  * Ventana de los reportes R1 a R6.
  * Segun el reporte elegido cambia el dato que se pide y las columnas de la tabla.
- *
- * NOTA: por ahora solo estan hechos R1 y R2, los demas muestran un aviso.
  */
 public class VentanaReportes extends JFrame {
 
@@ -44,7 +42,7 @@ public class VentanaReportes extends JFrame {
 			{ "Departamento", "Puntaje", "Cursos impartidos", "Cursos recibidos", "Cr\u00e9ditos obtenidos" },
 			{ "Docente", "Cr\u00e9ditos obtenidos", "Cr\u00e9ditos del plan", "Faltantes", "Estado" },
 			{ "Investigador", "Art\u00edculos", "Cap\u00edtulos", "Ponencias", "Puntaje total" },
-			{ "Promedio de notas", "Aprobados", "Cr\u00e9ditos otorgados" },
+			{ "Inscritos", "Promedio de notas", "Aprobados", "Cr\u00e9ditos otorgados" },
 			{ "Integrante", "Tema", "Resultados", "Puntaje" },
 			{ "A\u00f1o", "WoS", "Grupo 1", "Grupo 2", "Grupo 3", "Grupo 4", "% del total" } };
 
@@ -110,8 +108,14 @@ public class VentanaReportes extends JFrame {
 						mostrarR1();
 					} else if (r == 1) {
 						mostrarR2();
+					} else if (r == 2) {
+						mostrarR3();
+					} else if (r == 3) {
+						mostrarR4();
+					} else if (r == 4) {
+						mostrarR5();
 					} else {
-						JOptionPane.showMessageDialog(null, "Este reporte todav\u00eda no est\u00e1 implementado.");
+						mostrarR6();
 					}
 				} catch (NumberFormatException ex) {
 					JOptionPane.showMessageDialog(null, "El a\u00f1o debe ser un n\u00famero entero.", "Error",
@@ -171,6 +175,43 @@ public class VentanaReportes extends JFrame {
 		}
 		if (modelo.getRowCount() == 0) {
 			JOptionPane.showMessageDialog(null, "El plan no tiene docentes matriculados.");
+		}
+	}
+
+	private void mostrarR3() {
+		for (Object[] fila : vicedecanato.reporteRankingInvestigadores()) {
+			modelo.addRow(fila);
+		}
+		if (modelo.getRowCount() == 0) {
+			JOptionPane.showMessageDialog(null, "No hay investigadores registrados.");
+		}
+	}
+
+	private void mostrarR4() {
+		if (cbParametro.getSelectedIndex() == -1) {
+			JOptionPane.showMessageDialog(null, "No hay cursos de posgrado registrados.");
+			return;
+		}
+		CursoPosgrado curso = vicedecanato.getCursos().get(cbParametro.getSelectedIndex());
+		modelo.addRow(vicedecanato.reporteRendimientoCurso(curso));
+	}
+
+	private void mostrarR5() {
+		if (cbParametro.getSelectedIndex() == -1) {
+			JOptionPane.showMessageDialog(null, "No hay l\u00edneas de investigaci\u00f3n registradas.");
+			return;
+		}
+		LineaInvestigacion linea = vicedecanato.getLineas().get(cbParametro.getSelectedIndex());
+		for (Object[] fila : vicedecanato.reporteResumenLinea(linea)) {
+			modelo.addRow(fila);
+		}
+	}
+
+	private void mostrarR6() {
+		int desde = Integer.parseInt(txtParametro.getText().trim());
+		int hasta = Integer.parseInt(txtHasta.getText().trim());
+		for (Object[] fila : vicedecanato.reporteProduccionPorGrupo(desde, hasta)) {
+			modelo.addRow(fila);
 		}
 	}
 

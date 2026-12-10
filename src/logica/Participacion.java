@@ -46,7 +46,7 @@ public class Participacion {
 	 
 		public void setTema(String tema) {
 			if (tema == null || tema.trim().isEmpty()) {
-				throw new IllegalArgumentException("El tema no puede ser nulo ni vacío.");
+				throw new IllegalArgumentException("El tema no puede ser nulo ni vac\u00edo.");
 			}
 			if (tema.trim().length() > 150) {
 				throw new IllegalArgumentException("El tema no puede superar los 150 caracteres.");

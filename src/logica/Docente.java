@@ -34,7 +34,7 @@ public class Docente extends Investigador {
 
     public void setCategoriaDocente(CategoriaDocente categoriaDocente) {
         if (categoriaDocente == null) {
-            throw new IllegalArgumentException("La categoría docente no puede ser nula.");
+            throw new IllegalArgumentException("La categor\u00eda docente no puede ser nula.");
         }
         this.categoriaDocente = categoriaDocente;
     }
@@ -64,7 +64,7 @@ public class Docente extends Investigador {
     
     public void agregarInscripcion(InscripcionCurso inscripcion) {
         if (inscripcion == null) {
-            throw new IllegalArgumentException("La inscripción no puede ser nula.");
+            throw new IllegalArgumentException("La inscripci\u00f3n no puede ser nula.");
         }
         inscripciones.add(inscripcion);
     }
@@ -72,11 +72,11 @@ public class Docente extends Investigador {
     
     public void eliminarInscripcion(InscripcionCurso inscripcion) {
         if (inscripcion == null) {
-            throw new IllegalArgumentException("La inscripción no puede ser nula.");
+            throw new IllegalArgumentException("La inscripci\u00f3n no puede ser nula.");
         }
 
         if (!inscripciones.remove(inscripcion)) {
-            throw new IllegalArgumentException("La inscripción no existe.");
+            throw new IllegalArgumentException("La inscripci\u00f3n no existe.");
         }
     }
 

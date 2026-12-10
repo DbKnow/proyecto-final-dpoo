@@ -121,6 +121,8 @@ public class VentanaDocentes extends JFrame {
 					vicedecanato.modificarDocente(d, txtNombre.getText(),
 							(CategoriaDocente) cbCategoriaDocente.getSelectedItem(), leerCategoriaCientifica(), nuevo);
 					cargarTabla();
+					int nuevaFila = docentes.indexOf(d);
+					tabla.setRowSelectionInterval(nuevaFila, nuevaFila);
 				} catch (IllegalArgumentException ex) {
 					JOptionPane.showMessageDialog(null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}

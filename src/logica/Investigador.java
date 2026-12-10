@@ -94,4 +94,34 @@ public abstract class Investigador {
 		}
 		return total;
 	}
+
+	public int contarArticulos() {
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			if (r instanceof Articulo) {
+				total++;
+			}
+		}
+		return total;
+	}
+
+	public int contarCapitulos() {
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			if (r instanceof CapituloLibro) {
+				total++;
+			}
+		}
+		return total;
+	}
+
+	public int contarPonencias() {
+		int total = 0;
+		for (IPuntuable r : resultados) {
+			if (r instanceof Ponencia) {
+				total++;
+			}
+		}
+		return total;
+	}
 }

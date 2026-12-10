@@ -143,7 +143,34 @@ public class LineaInvestigacion {
 		}
 	
 	
-		public int calcularPuntajeLinea(){
-		return 0;
-	}
+		public ArrayList<IPuntuable> obtenerResultados() {
+		    ArrayList<IPuntuable> lista = new ArrayList<IPuntuable>();
+		    for (IPuntuable r : responsable.getResultados()) {
+		        if (!lista.contains(r)) {
+		            lista.add(r);
+		        }
+		    }
+		    for (Participacion p : participaciones) {
+		        for (IPuntuable r : p.getInvestigador().getResultados()) {
+		            if (!lista.contains(r)) {
+		                lista.add(r);
+		            }
+		        }
+		    }
+		    return lista;
+		}
+
+
+		public int contarProduccion() {
+		    return obtenerResultados().size();
+		}
+
+
+		public int calcularPuntajeLinea() {
+		    int total = 0;
+		    for (IPuntuable r : obtenerResultados()) {
+		        total += r.calcularPuntos();
+		    }
+		    return total;
+		}
 }

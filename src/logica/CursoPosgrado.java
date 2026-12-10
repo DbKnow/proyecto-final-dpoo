@@ -210,6 +210,38 @@ public class CursoPosgrado {
     }
 
 
+    public double calcularPromedioNotas() {
+        if (inscripciones.isEmpty()) {
+            return 0;
+        }
+        double suma = 0;
+        for (InscripcionCurso inscripcion : inscripciones) {
+            suma += inscripcion.getNota();
+        }
+        return Math.round(suma / inscripciones.size() * 100) / 100.0;
+    }
+
+
+    public int contarAprobados() {
+        int total = 0;
+        for (InscripcionCurso inscripcion : inscripciones) {
+            if (inscripcion.estaAprobada()) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+
+    public int calcularCreditosOtorgados() {
+        int total = 0;
+        for (InscripcionCurso inscripcion : inscripciones) {
+            total += inscripcion.getCreditosObtenidos();
+        }
+        return total;
+    }
+
+
     public boolean estaInscrito(Docente docente) {
         if (docente == null) {
             return false;
