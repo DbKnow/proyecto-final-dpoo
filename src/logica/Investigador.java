@@ -8,7 +8,6 @@ public abstract class Investigador {
 	protected ArrayList<IPuntuable> resultados = new ArrayList<>();
 	
 	
-	// ---------- id ----------
 		public int getId() {
 			return id;
 		}
@@ -20,7 +19,7 @@ public abstract class Investigador {
 			this.id = id;
 		}
 	 
-		// ---------- nombre ----------
+		
 		public String getNombre() {
 			return nombre;
 		}
@@ -35,7 +34,7 @@ public abstract class Investigador {
 			this.nombre = nombre.trim();
 		}
 	 
-		// ---------- resultados ----------
+		
 		public ArrayList<IPuntuable> getResultados() {
 			return resultados;
 		}
@@ -47,7 +46,7 @@ public abstract class Investigador {
 			if (resultados.contains(null)) {
 				throw new IllegalArgumentException("La lista de resultados no puede contener elementos nulos.");
 			}
-			this.resultados = new ArrayList<>(resultados); // copia defensiva
+			this.resultados = new ArrayList<>(resultados);
 		}
 	
 	
@@ -75,7 +74,6 @@ public abstract class Investigador {
 		}
 		
 	
-	// suma los puntos de todos los resultados del investigador
 	public int calcularPuntaje(){
 		int total = 0;
 		for (IPuntuable r : resultados) {
@@ -84,7 +82,7 @@ public abstract class Investigador {
 		return total;
 	}
 	
-	// suma solo los puntos de los resultados de un anio
+	
 	public int calcularPuntaje(int anio){
 		int total = 0;
 		for (IPuntuable r : resultados) {

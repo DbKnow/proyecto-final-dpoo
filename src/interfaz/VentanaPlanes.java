@@ -21,10 +21,7 @@ import logica.Docente;
 import logica.PlanMaestria;
 import logica.Vicedecanato;
 
-/**
- * Ventana de los planes de maestria.
- * Se elige un plan en el combo y se le agregan cursos y docentes matriculados.
- */
+
 public class VentanaPlanes extends JFrame {
 
 	private JPanel contentPane;
@@ -52,11 +49,10 @@ public class VentanaPlanes extends JFrame {
 		JButton btnCrear = new JButton("Crear plan");
 		btnCrear.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// PlanMaestria solo tiene id, asi que se crea directamente
 				PlanMaestria p = new PlanMaestria(vicedecanato.generarId());
 				vicedecanato.agregarPlan(p);
 				cargarComboPlanes();
-				cbPlan.setSelectedIndex(cbPlan.getItemCount() - 1); // se selecciona el plan nuevo
+				cbPlan.setSelectedIndex(cbPlan.getItemCount() - 1);
 			}
 		});
 		btnCrear.setBounds(10, 11, 120, 23);
@@ -85,7 +81,6 @@ public class VentanaPlanes extends JFrame {
 		contentPane.add(lblPlan);
 
 		cbPlan = new JComboBox<String>();
-		// Al cambiar de plan se actualizan las dos tablas
 		cbPlan.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cargarTablas();
@@ -182,7 +177,7 @@ public class VentanaPlanes extends JFrame {
 		btnDesmatricular.setBounds(436, 106, 130, 23);
 		contentPane.add(btnDesmatricular);
 
-		// ---------- Tabla de cursos del plan ----------
+	
 		JLabel lblCursosPlan = new JLabel("Cursos del plan");
 		lblCursosPlan.setFont(new Font("Tahoma", Font.BOLD, 11));
 		lblCursosPlan.setBounds(10, 145, 150, 14);
@@ -203,7 +198,7 @@ public class VentanaPlanes extends JFrame {
 		};
 		scrollCursos.setViewportView(new JTable(modeloCursos));
 
-		// ---------- Tabla de docentes matriculados ----------
+		
 		JLabel lblMatriculados = new JLabel("Docentes matriculados");
 		lblMatriculados.setFont(new Font("Tahoma", Font.BOLD, 11));
 		lblMatriculados.setBounds(330, 145, 200, 14);
@@ -230,7 +225,6 @@ public class VentanaPlanes extends JFrame {
 		btnVolver.setBounds(534, 447, 100, 23);
 		contentPane.add(btnVolver);
 
-		// Se llenan los combos
 		for (CursoPosgrado c : vicedecanato.getCursos()) {
 			cbCurso.addItem(c.getTema());
 		}
@@ -241,7 +235,7 @@ public class VentanaPlanes extends JFrame {
 		cargarComboPlanes();
 	}
 
-	// Como el plan no tiene nombre, en el combo se muestra "Plan " + id
+	
 	private void cargarComboPlanes() {
 		cbPlan.removeAllItems();
 		for (PlanMaestria p : vicedecanato.getPlanes()) {
@@ -258,7 +252,7 @@ public class VentanaPlanes extends JFrame {
 		return vicedecanato.getPlanes().get(cbPlan.getSelectedIndex());
 	}
 
-	// Llena las dos tablas con los datos del plan elegido
+	
 	private void cargarTablas() {
 		modeloCursos.setRowCount(0);
 		modeloMatriculados.setRowCount(0);

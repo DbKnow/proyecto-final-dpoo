@@ -15,7 +15,6 @@ public class Participacion {
 	}
 	
 	
-	// ---------- id ----------
 		public int getId() {
 			return id;
 		}
@@ -27,7 +26,7 @@ public class Participacion {
 			this.id = id;
 		}
 	 
-		// ---------- investigador ----------
+		
 		public Investigador getInvestigador() {
 			return investigador;
 		}
@@ -39,7 +38,7 @@ public class Participacion {
 			this.investigador = investigador;
 		}
 	 
-		// ---------- tema ----------
+		
 		public String getTema() {
 			return tema;
 		}

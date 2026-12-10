@@ -20,7 +20,7 @@ public class Ponencia implements IPuntuable{
 		setIsbn(isbn);
 	}
 	
-		// ---------- id ----------
+		
 		public int getId() {
 			return id;
 		}
@@ -32,7 +32,7 @@ public class Ponencia implements IPuntuable{
 			this.id = id;
 		}
 	 
-		// ---------- nombre ----------
+		
 		public String getNombre() {
 			return nombre;
 		}
@@ -47,7 +47,7 @@ public class Ponencia implements IPuntuable{
 			this.nombre = nombre.trim();
 		}
 	 
-		// ---------- lugar ----------
+		
 		public String getLugar() {
 			return lugar;
 		}
@@ -62,9 +62,9 @@ public class Ponencia implements IPuntuable{
 			this.lugar = lugar.trim();
 		}
 	 
-		// ---------- fecha ----------
+		
 		public Date getFecha() {
-			return fecha == null ? null : new Date(fecha.getTime()); // copia defensiva
+			return fecha == null ? null : new Date(fecha.getTime());
 		}
 	 
 		public void setFecha(Date fecha) {
@@ -74,10 +74,10 @@ public class Ponencia implements IPuntuable{
 			if (fecha.after(new Date())) {
 				throw new IllegalArgumentException("La fecha no puede ser futura.");
 			}
-			this.fecha = new Date(fecha.getTime()); // copia defensiva
+			this.fecha = new Date(fecha.getTime());
 		}
 	 
-		// ---------- isbn ----------
+		
 		public String getIsbn() {
 			return isbn;
 		}
@@ -86,7 +86,6 @@ public class Ponencia implements IPuntuable{
 			if (isbn == null || isbn.trim().isEmpty()) {
 				throw new IllegalArgumentException("El ISBN no puede ser nulo ni vac\u00edo.");
 			}
-			// Se permiten guiones y espacios como separadores
 			String limpio = isbn.replaceAll("[-\\s]", "").toUpperCase();
 	 
 			if (limpio.length() == 10) {
@@ -103,9 +102,8 @@ public class Ponencia implements IPuntuable{
 			this.isbn = limpio;
 		}
 	 
-		// ---------- auxiliares ----------
+	
 		private boolean esIsbn10Valido(String s) {
-			// 9 d\u00edgitos + d\u00edgito de control (0-9 o X)
 			if (!s.matches("\\d{9}[\\dX]")) {
 				return false;
 			}

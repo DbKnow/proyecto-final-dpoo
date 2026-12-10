@@ -117,7 +117,6 @@ public class VentanaDocentes extends JFrame {
 				try {
 					Docente d = docentes.get(fila);
 					Departamento nuevo = vicedecanato.getDepartamentos().get(cbDepartamento.getSelectedIndex());
-					// la logica valida todo antes de cambiar y mueve el docente de departamento si hace falta
 					vicedecanato.modificarDocente(d, txtNombre.getText(),
 							(CategoriaDocente) cbCategoriaDocente.getSelectedItem(), leerCategoriaCientifica(), nuevo);
 					cargarTabla();
@@ -143,7 +142,6 @@ public class VentanaDocentes extends JFrame {
 						"Confirmar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
 					try {
-						// si es responsable de una linea o curso la logica no deja eliminarlo
 						vicedecanato.eliminarDocente(docentes.get(fila));
 						cargarTabla();
 						limpiar();

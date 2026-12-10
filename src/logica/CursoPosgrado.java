@@ -24,7 +24,6 @@ public class CursoPosgrado {
     }
 
 
-    // ---------- id ----------
     public int getId() {
         return id;
     }
@@ -36,8 +35,7 @@ public class CursoPosgrado {
         this.id = id;
     }
 
-
-    // ---------- tema ----------
+    
     public String getTema() {
         return tema;
     }
@@ -53,7 +51,6 @@ public class CursoPosgrado {
     }
 
 
-    // ---------- objetivos ----------
     public String getObjetivos() {
         return objetivos;
     }
@@ -68,8 +65,7 @@ public class CursoPosgrado {
         this.objetivos = objetivos.trim();
     }
 
-
-    // ---------- creditos ----------
+    
     public int getCreditos() {
         return creditos;
     }
@@ -82,7 +78,6 @@ public class CursoPosgrado {
     }
 
 
-    // ---------- anio ----------
     public int getAnio() {
         return anio;
     }
@@ -96,7 +91,6 @@ public class CursoPosgrado {
     }
 
 
-    // ---------- responsable ----------
     public Docente getResponsable() {
         return responsable;
     }
@@ -118,7 +112,6 @@ public class CursoPosgrado {
     }
 
 
-    // ---------- inscripciones ----------
     public List<InscripcionCurso> getInscripciones() {
         return inscripciones;
     }
@@ -153,7 +146,6 @@ public class CursoPosgrado {
             throw new IllegalArgumentException("El docente ya est\u00e1 inscrito en este curso.");
         }
 
-        // el id se genera en el vicedecanato para que no se repita al dar bajas
         InscripcionCurso inscripcion = new InscripcionCurso(
             Vicedecanato.getInstancia().generarId(), docente, 0, this
         );
@@ -255,7 +247,6 @@ public class CursoPosgrado {
     }
 
 
-    // se usa al eliminar el curso: quita las inscripciones de cada docente
     public void eliminarTodasLasInscripciones() {
         for (InscripcionCurso inscripcion : inscripciones) {
             inscripcion.getParticipante().getInscripciones().remove(inscripcion);

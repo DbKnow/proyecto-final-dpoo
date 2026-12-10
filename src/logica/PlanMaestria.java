@@ -17,7 +17,6 @@ public class PlanMaestria {
     }
 
 
-    // ---------- id ----------
     public int getId() {
         return id;
     }
@@ -30,7 +29,6 @@ public class PlanMaestria {
     }
 
 
-    // ---------- cursos ----------
     public List<CursoPosgrado> getCursos() {
         return cursos;
     }
@@ -46,7 +44,6 @@ public class PlanMaestria {
     }
 
 
-    // ---------- matriculados ----------
     public List<Docente> getMatriculados() {
         return matriculados;
     }
@@ -141,12 +138,10 @@ public class PlanMaestria {
             }
         }
 
-        // un plan sin cursos no permite defender a nadie
         return estaMatriculado && !cursos.isEmpty() && calcularCreditosObtenidos(matriculado) >= calcularCreditosTotales();
     }
 
 
-    // creditos que el docente tiene aprobados en los cursos de este plan
     public int calcularCreditosObtenidos(Docente docente) {
         if (docente == null) {
             throw new IllegalArgumentException("El docente no puede ser nulo.");

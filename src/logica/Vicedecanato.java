@@ -66,7 +66,6 @@ public class Vicedecanato {
 		return resultados;
 	}
 
-	// ================= Departamentos =================
 
 	public void agregarDepartamento(Departamento d) {
 		if (d == null) {
@@ -101,7 +100,7 @@ public class Vicedecanato {
 		departamentos.remove(d);
 	}
 
-	// excluir sirve para no compararse consigo mismo al modificar
+	
 	private boolean existeNombreDepartamento(String nombre, Departamento excluir) {
 		for (Departamento d : departamentos) {
 			if (d != excluir && d.getNombre().equalsIgnoreCase(nombre.trim())) {
@@ -111,7 +110,6 @@ public class Vicedecanato {
 		return false;
 	}
 
-	// ================= Docentes =================
 
 	public void agregarDocente(Docente d, Departamento dep) {
 		if (d == null) {
@@ -126,7 +124,7 @@ public class Vicedecanato {
 		dep.agregarDocente(d);
 	}
 
-	// valida todos los datos antes de cambiar nada, asi no queda el docente a medias
+	
 	public void modificarDocente(Docente d, String nombre, CategoriaDocente categoriaDocente,
 			CategoriaCientifica categoriaCientifica, Departamento nuevoDep) {
 		if (d == null) {
@@ -135,7 +133,6 @@ public class Vicedecanato {
 		if (nuevoDep == null || !departamentos.contains(nuevoDep)) {
 			throw new IllegalArgumentException("Debe seleccionar un departamento v\u00e1lido.");
 		}
-		// se crea un docente temporal solo para validar nombre y categorias
 		new Docente(d.getId(), nombre, categoriaDocente, categoriaCientifica);
 
 		if (categoriaCientifica != CategoriaCientifica.DOCTOR) {
@@ -177,7 +174,6 @@ public class Vicedecanato {
 			}
 		}
 
-		// se quita de todo lo que lo referencia
 		for (CursoPosgrado c : cursos) {
 			if (c.estaInscrito(d)) {
 				c.darDeBaja(d);
@@ -199,7 +195,6 @@ public class Vicedecanato {
 		}
 	}
 
-	// ================= Estudiantes =================
 
 	public void agregarEstudiante(Estudiante e) {
 		if (e == null) {
@@ -223,7 +218,6 @@ public class Vicedecanato {
 		estudiantes.remove(e);
 	}
 
-	// ================= Lineas de investigacion =================
 
 	public void agregarLinea(LineaInvestigacion l) {
 		if (l == null) {
@@ -268,7 +262,6 @@ public class Vicedecanato {
 		return false;
 	}
 
-	// ================= Cursos =================
 
 	public void agregarCurso(CursoPosgrado c) {
 		if (c == null) {
@@ -280,7 +273,7 @@ public class Vicedecanato {
 		cursos.add(c);
 	}
 
-	// igual que con el docente: primero se valida todo y despues se cambia
+	
 	public void modificarCurso(CursoPosgrado c, String tema, String objetivos, int creditos, int anio,
 			Docente responsable) {
 		if (c == null) {
@@ -308,7 +301,6 @@ public class Vicedecanato {
 		cursos.remove(c);
 	}
 
-	// ================= Planes de maestria =================
 
 	public void agregarPlan(PlanMaestria p) {
 		if (p == null) {
@@ -327,7 +319,6 @@ public class Vicedecanato {
 		planes.remove(p);
 	}
 
-	// ================= Resultados =================
 
 	public void agregarResultado(IPuntuable r) {
 		if (r == null) {
@@ -343,18 +334,14 @@ public class Vicedecanato {
 		if (r == null) {
 			throw new IllegalArgumentException("El resultado no puede ser nulo.");
 		}
-		// se quita tambien de la lista de cada autor
 		for (Investigador i : getInvestigadores()) {
 			i.getResultados().remove(r);
 		}
 		resultados.remove(r);
 	}
 
-	// ================= Reportes =================
 
-	// R1: actividad investigativa y de posgrado de cada departamento en un anio.
-	// Devuelve una fila por departamento con este orden:
-	// { nombre, puntaje, cursos impartidos, cursos recibidos, creditos obtenidos }
+	// R1: Actividad investigativa y de posgrado de cada departamento en un anio.
 	public ArrayList<Object[]> reporteActividadDepartamentos(int anio) {
 		int anioActual = java.time.Year.now().getValue();
 		if (anio < 1900 || anio > anioActual) {
@@ -368,9 +355,7 @@ public class Vicedecanato {
 		return filas;
 	}
 
-	// R2: docentes matriculados en un plan y si pueden defender la maestria.
-	// Devuelve una fila por docente con este orden:
-	// { nombre, creditos obtenidos, creditos del plan, creditos faltantes, estado }
+	// R2: Docentes matriculados en un plan y si pueden defender la maestria.
 	public ArrayList<Object[]> reporteHabilitadosDefensa(PlanMaestria plan) {
 		if (plan == null) {
 			throw new IllegalArgumentException("Debe seleccionar un plan de maestr\u00eda.");

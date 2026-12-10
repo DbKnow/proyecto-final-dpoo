@@ -25,10 +25,7 @@ import logica.LineaInvestigacion;
 import logica.Participacion;
 import logica.Vicedecanato;
 
-/**
- * Ventana de las lineas de investigacion.
- * Arriba se gestionan las lineas y abajo los integrantes de la linea seleccionada.
- */
+
 public class VentanaLineas extends JFrame {
 
 	private JPanel contentPane;
@@ -42,7 +39,6 @@ public class VentanaLineas extends JFrame {
 	private DefaultTableModel modeloIntegrantes;
 
 	private Vicedecanato vicedecanato = Vicedecanato.getInstancia();
-	// Listas que se usan para llenar los combos (mismo orden que los elementos del combo)
 	private ArrayList<Docente> docentes;
 	private ArrayList<Investigador> investigadores;
 
@@ -57,7 +53,6 @@ public class VentanaLineas extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ---------- Parte de arriba: las lineas ----------
 		JLabel lblNombre = new JLabel("Nombre:");
 		lblNombre.setBounds(10, 14, 90, 14);
 		contentPane.add(lblNombre);
@@ -153,7 +148,6 @@ public class VentanaLineas extends JFrame {
 			}
 		};
 		tablaLineas = new JTable(modeloLineas);
-		// Al seleccionar una linea se cargan sus datos y sus integrantes
 		tablaLineas.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int fila = tablaLineas.getSelectedRow();
@@ -167,7 +161,7 @@ public class VentanaLineas extends JFrame {
 		});
 		scrollLineas.setViewportView(tablaLineas);
 
-		// ---------- Parte de abajo: integrantes de la linea seleccionada ----------
+		
 		JLabel lblIntegrantes = new JLabel("Integrantes de la l\u00ednea seleccionada");
 		lblIntegrantes.setFont(new Font("Tahoma", Font.BOLD, 11));
 		lblIntegrantes.setBounds(10, 228, 300, 14);
@@ -278,7 +272,6 @@ public class VentanaLineas extends JFrame {
 			}
 		};
 		tablaIntegrantes = new JTable(modeloIntegrantes);
-		// Al hacer clic en un integrante se copian sus datos a los campos
 		tablaIntegrantes.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				int filaIntegrante = tablaIntegrantes.getSelectedRow();
@@ -301,7 +294,6 @@ public class VentanaLineas extends JFrame {
 		btnVolver.setBounds(514, 527, 100, 23);
 		contentPane.add(btnVolver);
 
-		// Se llenan los combos
 		docentes = vicedecanato.getDocentes();
 		for (Docente d : docentes) {
 			cbResponsable.addItem(d.getNombre());
@@ -313,7 +305,7 @@ public class VentanaLineas extends JFrame {
 		cargarTablaLineas();
 	}
 
-	// Devuelve la linea marcada en la tabla, o avisa si no hay ninguna
+
 	private LineaInvestigacion lineaSeleccionada() {
 		int fila = tablaLineas.getSelectedRow();
 		if (fila == -1) {
@@ -330,7 +322,7 @@ public class VentanaLineas extends JFrame {
 		}
 	}
 
-	// Muestra los integrantes de la linea seleccionada en la tabla de abajo
+	
 	private void cargarTablaIntegrantes() {
 		modeloIntegrantes.setRowCount(0);
 		int fila = tablaLineas.getSelectedRow();

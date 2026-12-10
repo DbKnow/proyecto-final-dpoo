@@ -17,15 +17,13 @@ import logica.PlanMaestria;
 import logica.Ponencia;
 import logica.Vicedecanato;
 
-// Datos de ejemplo para probar el programa.
-// Hay resultados y cursos en los anios 2023, 2024, 2025 y 2026
-// para que el reporte R1 muestre valores distintos en cada anio.
+
 public class DatosPrueba {
 
 	public static void cargar() {
 		Vicedecanato v = Vicedecanato.getInstancia();
 
-		// ---------- Departamentos ----------
+		
 		Departamento informatica = new Departamento(v.generarId(), "Ingenier\u00eda Inform\u00e1tica");
 		Departamento matematica = new Departamento(v.generarId(), "Matem\u00e1tica");
 		Departamento fisica = new Departamento(v.generarId(), "F\u00edsica");
@@ -33,7 +31,7 @@ public class DatosPrueba {
 		v.agregarDepartamento(matematica);
 		v.agregarDepartamento(fisica);
 
-		// ---------- Docentes ----------
+		
 		Docente ana = new Docente(v.generarId(), "Ana Mar\u00eda P\u00e9rez D\u00edaz",
 				CategoriaDocente.PROFESOR_TITULAR, CategoriaCientifica.DOCTOR);
 		Docente carlos = new Docente(v.generarId(), "Carlos Hern\u00e1ndez Ruiz",
@@ -53,7 +51,7 @@ public class DatosPrueba {
 		v.agregarDocente(roberto, fisica);
 		v.agregarDocente(elena, fisica);
 
-		// ---------- Estudiantes ----------
+		
 		Estudiante daniela = new Estudiante(v.generarId(), "Daniela R\u00edos Acosta");
 		Estudiante kevin = new Estudiante(v.generarId(), "Kevin Morales Pe\u00f1a");
 		Estudiante laura = new Estudiante(v.generarId(), "Laura Vega Torres");
@@ -61,7 +59,7 @@ public class DatosPrueba {
 		v.agregarEstudiante(kevin);
 		v.agregarEstudiante(laura);
 
-		// ---------- Lineas de investigacion ----------
+		
 		LineaInvestigacion ia = new LineaInvestigacion(v.generarId(), "Inteligencia artificial aplicada", ana);
 		ia.agregarParticipacion(carlos, "Redes neuronales para diagn\u00f3stico");
 		ia.agregarParticipacion(daniela, "Clasificaci\u00f3n de im\u00e1genes m\u00e9dicas");
@@ -77,7 +75,7 @@ public class DatosPrueba {
 		materiales.agregarParticipacion(laura, "Caracterizaci\u00f3n de semiconductores");
 		v.agregarLinea(materiales);
 
-		// ---------- Resultados 2023 ----------
+		
 		Articulo art2023 = new Articulo(v.generarId(), "Propiedades \u00f3pticas de capas de \u00f3xido de zinc",
 				12, 4, 10, 2023, GrupoImpacto.WOS);
 		v.agregarResultado(art2023);
@@ -96,7 +94,7 @@ public class DatosPrueba {
 		v.agregarResultado(pon2023);
 		lidia.agregarResultado(pon2023);
 
-		// ---------- Resultados 2024 ----------
+		
 		Articulo art2024a = new Articulo(v.generarId(), "Aprendizaje profundo para series temporales",
 				20, 1, 16, 2024, GrupoImpacto.GRUPO1);
 		v.agregarResultado(art2024a);
@@ -114,7 +112,7 @@ public class DatosPrueba {
 		elena.agregarResultado(pon2024);
 		kevin.agregarResultado(pon2024);
 
-		// ---------- Resultados 2025 ----------
+		
 		Articulo articulo = new Articulo(v.generarId(), "Detecci\u00f3n temprana con redes convolucionales",
 				19, 2, 14, 2025, GrupoImpacto.GRUPO2);
 		v.agregarResultado(articulo);
@@ -138,7 +136,7 @@ public class DatosPrueba {
 		v.agregarResultado(ponencia);
 		daniela.agregarResultado(ponencia);
 
-		// ---------- Resultados 2026 ----------
+		
 		Articulo art2026 = new Articulo(v.generarId(), "Espectroscop\u00eda de materiales nanoestructurados",
 				31, 1, 12, 2026, GrupoImpacto.GRUPO2);
 		v.agregarResultado(art2026);
@@ -149,7 +147,7 @@ public class DatosPrueba {
 		v.agregarResultado(pon2026);
 		ana.agregarResultado(pon2026);
 
-		// ---------- Cursos de posgrado ----------
+		
 		CursoPosgrado redaccion = new CursoPosgrado(v.generarId(), "Redacci\u00f3n cient\u00edfica",
 				"Escribir art\u00edculos para revistas cient\u00edficas.", 2, 2023, mario);
 		CursoPosgrado programacion = new CursoPosgrado(v.generarId(), "Programaci\u00f3n avanzada",
@@ -201,12 +199,12 @@ public class DatosPrueba {
 		estadistica.asignarNota(carlos, 4);
 		estadistica.asignarNota(elena, 3);
 
-		// 2026 (Carlos todavia no tiene nota, asi que no aprueba)
+		// 2026
 		numerico.inscribir(lidia);
 		numerico.inscribir(carlos);
 		numerico.asignarNota(lidia, 4);
 
-		// ---------- Planes de maestria ----------
+		
 		PlanMaestria plan = new PlanMaestria(v.generarId());
 		plan.agregarCurso(metodologia);
 		plan.agregarCurso(estadistica);
