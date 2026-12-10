@@ -169,24 +169,6 @@ public class LineaInvestigacion {
 		    for (IPuntuable r : obtenerResultados()) {
 		        total += r.calcularPuntos();
 		    }
-		public int calcularPuntajeLinea(){
-		    ArrayList<IPuntuable> contados = new ArrayList<IPuntuable>();
-		    int total = 0;
-
-		    for (IPuntuable r : responsable.getResultados()) {
-		        contados.add(r);
-		        total += r.calcularPuntos();
-		    }
-
-		    for (Participacion p : participaciones) {
-		        for (IPuntuable r : p.getInvestigador().getResultados()) {
-		            if (!contados.contains(r)) {
-		                contados.add(r);
-		                total += r.calcularPuntos();
-		            }
-		        }
-		    }
-
 		    return total;
 		}
 }
